@@ -2,12 +2,12 @@
  * Pre-registered benchmark: three conjunction-screening methods on 100 synthetic catalogues.
  * Run with `npm run benchmark` (Node 24 runs TypeScript directly). Writes research/results/benchmark.json.
  */
-import { createHash } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { cpus, platform, release } from 'node:os'
 import { makePopulation } from '../src/utils/screening/population.ts'
 import { compareEvents, METHODS, screen, type MethodId } from '../src/utils/screening/screen.ts'
 import { OPTIONS, SCALING_SEED, SCALING_SIZES, SEEDS, SIZES } from './config.ts'
+import { textSha256 } from './hash.ts'
 import { ci95, geomeanCi95, mean, median } from './stats.ts'
 
 interface Run {
@@ -104,7 +104,7 @@ const scaling = SCALING_SIZES.map((n) => {
 const out = {
   createdAt: new Date().toISOString(),
   machine: { platform: platform(), release: release(), cpu: cpus()[0]?.model ?? 'unknown', node: process.version },
-  preregistrationSha256: createHash('sha256').update(readFileSync(new URL('./PREREGISTRATION.md', import.meta.url))).digest('hex'),
+  preregistrationSha256: textSha256(new URL('./PREREGISTRATION.md', import.meta.url)),
   design: { sizes: SIZES, seeds: SEEDS, options: OPTIONS, scenarios: total },
   summary,
   scaling,

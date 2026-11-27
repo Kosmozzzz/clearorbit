@@ -1,12 +1,17 @@
 import benchmark from '../../research/results/benchmark.json'
+import benchmarkV2 from '../../research/results/benchmark_v2_summary.json'
+import benchmarkV3 from '../../research/results/benchmark_v3_summary.json'
 import { Section, SectionHead } from '../components/controls'
 import { PageHeader } from '../components/PageHeader'
 import { useLanguage } from '../i18n/LanguageContext'
-import { bruteChecks, screeningCost } from '../utils/economics'
+import { bruteChecks, CATALOGUE_SIZES, cleanupRoi, disposalRoi, screeningCost, withPropagation } from '../utils/economics'
 import { formatNumber, formatPercent } from '../utils/format'
-import type { MethodId } from '../utils/screening/screen'
+import type { AnyMethodId, MethodId } from '../utils/screening/screen'
 
 const METHOD_IDS: MethodId[] = ['brute', 'apogee', 'grid']
+const V3_METHODS: AnyMethodId[] = ['brute', 'apogee', 'grid', 'gridTyped', 'sweep']
+const DISPOSAL_ROI = disposalRoi()
+const CLEANUP_ROI = cleanupRoi()
 const COLORS: Record<MethodId, string> = { brute: '#ff4d6d', apogee: '#ffb36b', grid: '#67e3ff' }
 
 type Summary = (typeof benchmark.summary)[number]
@@ -132,9 +137,17 @@ export function ResearchPage() {
   const r = t.research
   const v = verdicts()
   const ns = nsPerBruteCheck()
-  const costs = [40000, 1000000].map((n) => screeningCost(n, ns, benchmark.scaling))
-  const usd = (x: number) => `USD ${formatNumber(x < 10 ? Math.round(x * 10) / 10 : Math.round(x / (x > 1000 ? 100 : 1)) * (x > 1000 ? 100 : 1), lang, x < 10 ? 1 : 0)}`
+  const costs = CATALOGUE_SIZES.map((n) => screeningCost(n, ns, benchmark.scaling))
+  const sgp4Costs = costs.map((c) => withPropagation(c, benchmarkV3.data.sgp4NsPerState))
+  const methodName = (m: AnyMethodId) => (m === 'gridTyped' ? r.exp2Table.typed : m === 'sweep' ? r.exp2Table.sweep : t.traffic.methods[m])
+  // Three significant figures: these are estimates.
+  const usd = (x: number) => `USD ${formatNumber(x < 10 ? x : Number(x.toPrecision(3)), lang, x < 10 ? 1 : 0)}`
   const hours = (x: number) => formatNumber(x, lang, x < 10 ? 2 : 0)
+  const cores = (hoursPerDay: number) => formatNumber(Math.ceil(hoursPerDay / 24), lang)
+  const roiRows = [
+    { ...r.roiDisposal, values: DISPOSAL_ROI },
+    { ...r.roiCleanup, values: CLEANUP_ROI },
+  ]
 
   return (
     <>
@@ -243,15 +256,145 @@ export function ResearchPage() {
         </div>
       </Section>
 
+      <Section className="border-t border-line">
+        <SectionHead title={r.exp2Title} body={r.exp2Intro} />
+        <ul className="mt-8 grid gap-3 md:grid-cols-2">
+          {r.exp2Hypotheses.map((h) => {
+            const ok = benchmarkV2.verdicts[h.id as keyof typeof benchmarkV2.verdicts]
+            return (
+              <li key={h.id} className="card flex items-start gap-4 p-5">
+                <span className="mono text-sm text-ember">{h.id}</span>
+                <span className="flex-1 text-ice/85">{h.text}</span>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${ok ? 'bg-safe/15 text-safe' : 'bg-danger/15 text-danger'}`}>{ok ? r.supported : r.rejected}</span>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="card mt-6 overflow-x-auto p-5 sm:p-7">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead className="text-ice/50">
+              <tr>
+                {[r.exp2Table.catalogue, r.exp2Table.n, r.exp2Table.typed, r.exp2Table.grid, r.exp2Table.sweep, r.exp2Table.filter].map((h) => (
+                  <th key={h} className="py-2 pr-3 font-normal">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {benchmarkV2.summary.map((s) => (
+                <tr key={`${s.catalogue}-${s.n}`} className="border-t border-line">
+                  <td className="py-2 pr-3 text-ice/75">{s.catalogue === 'circular' ? r.exp2Table.circular : r.exp2Table.eccentric}</td>
+                  <td className="mono py-2 pr-3 text-white">{formatNumber(s.n, lang)}</td>
+                  <td className="mono py-2 pr-3 text-orbit">{formatNumber(s.methods.gridTyped.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatNumber(s.methods.grid.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatNumber(s.methods.sweep.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatPercent(s.methods.apogee.checkReduction.mean, lang, 1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-xs text-ice/45">
+            {r.exp2Note} {benchmarkV2.design.scenarios} × 5 · {benchmarkV2.machine.cpu} · Node {benchmarkV2.machine.node}
+          </p>
+        </div>
+        <ol className="mt-8 space-y-3">
+          {r.exp2Findings.map((f, i) => (
+            <li key={f} className="card flex gap-5 p-5">
+              <span className="mono text-ember">0{i + 1}</span>
+              <span className="leading-relaxed text-ice/85">{f}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mono mt-6 break-all text-xs text-ice/45">SHA-256 PREREGISTRATION_V2.md: {benchmarkV2.preregistrationSha256}</p>
+      </Section>
+
+      <Section className="border-t border-line">
+        <SectionHead title={r.exp3Title} body={r.exp3Intro} />
+        <ul className="mt-8 grid gap-3 md:grid-cols-2">
+          {r.exp3Hypotheses.map((h) => {
+            const ok = benchmarkV3.verdicts[h.id as keyof typeof benchmarkV3.verdicts]
+            return (
+              <li key={h.id} className="card flex items-start gap-4 p-5">
+                <span className="mono text-sm text-ember">{h.id}</span>
+                <span className="flex-1 text-ice/85">{h.text}</span>
+                <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${ok ? 'bg-safe/15 text-safe' : 'bg-danger/15 text-danger'}`}>{ok ? r.supported : r.rejected}</span>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="card mt-6 overflow-x-auto p-5 sm:p-7">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead className="text-ice/50">
+              <tr>
+                {[r.exp2Table.n, r.exp2Table.typed, r.exp2Table.grid, r.exp2Table.sweep, r.exp2Table.filter].map((h) => (
+                  <th key={h} className="py-2 pr-3 font-normal">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {benchmarkV3.summary.map((s) => (
+                <tr key={s.n} className="border-t border-line">
+                  <td className="mono py-2 pr-3 text-white">{formatNumber(s.n, lang)}</td>
+                  <td className="mono py-2 pr-3 text-orbit">{formatNumber(s.methods.gridTyped.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatNumber(s.methods.grid.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatNumber(s.methods.sweep.speedup.mean, lang, 2)}×</td>
+                  <td className="mono py-2 pr-3">{formatPercent(s.methods.apogee.checkReduction.mean, lang, 1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-xs leading-relaxed text-ice/45">
+            {r.exp3Note} {benchmarkV3.design.scenarios} × 5 · {benchmarkV3.machine.cpu} · Node {benchmarkV3.machine.node}
+          </p>
+        </div>
+        <div className="card mt-6 overflow-x-auto p-5 sm:p-7">
+          <p className="eyebrow !text-ice/55">
+            {r.exp3FullTitle} · N = {formatNumber(benchmarkV3.full.n, lang)}
+          </p>
+          <table className="mt-4 w-full min-w-[34rem] text-left text-sm">
+            <thead className="text-ice/50">
+              <tr>
+                {[r.table.method, r.exp3Full.checks, r.exp3Full.time, r.exp3Full.events].map((h) => (
+                  <th key={h} className="py-2 pr-3 font-normal">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {V3_METHODS.map((m) => {
+                const x = benchmarkV3.full.methods[m as keyof typeof benchmarkV3.full.methods]
+                return (
+                  <tr key={m} className="border-t border-line">
+                    <td className="py-2 pr-3 text-ice/85">{methodName(m)}</td>
+                    <td className="mono py-2 pr-3">{formatNumber(x.pairChecks, lang)}</td>
+                    <td className="mono py-2 pr-3 text-white">{formatNumber(x.ms / 1000, lang, 1)} s</td>
+                    <td className="mono py-2 pr-3">{formatNumber(x.events, lang)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <ol className="mt-8 space-y-3">
+          {r.exp3Findings.map((f, i) => (
+            <li key={f} className="card flex gap-5 p-5">
+              <span className="mono text-ember">0{i + 1}</span>
+              <span className="leading-relaxed text-ice/85">{f}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mono mt-6 break-all text-xs text-ice/45">SHA-256 PREREGISTRATION_V3.md: {benchmarkV3.preregistrationSha256}</p>
+        <p className="mono mt-2 break-all text-xs text-ice/45">CelesTrak GP · celestrak.org · SHA-256 (LF): {benchmarkV3.data.fileSha256}</p>
+      </Section>
+
       <Section className="glow border-t border-line">
         <SectionHead title={r.economicsTitle} body={r.economicsBody} />
         <div className="card mt-8 overflow-x-auto p-5 sm:p-7">
-          <table className="w-full min-w-[36rem] text-left text-sm">
+          <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="text-ice/50">
               <tr>
                 <th className="py-2 pr-3 font-normal">{r.economics.catalogue}</th>
-                <th className="py-2 pr-3 font-normal">{r.economics.today}</th>
-                <th className="py-2 font-normal">{r.economics.future}</th>
+                {[r.economics.today, r.economics.mid, r.economics.future].map((h) => (
+                  <th key={h} className="py-2 pr-3 font-normal">{h}</th>
+                ))}
               </tr>
             </thead>
             <tbody>
@@ -275,25 +418,99 @@ export function ResearchPage() {
                 <td className="py-3 pr-3 text-ice/80">{r.economics.perCpu}</td>
                 {costs.map((c) => (
                   <td key={c.n} className="mono py-3 pr-3">
-                    {formatNumber(Math.ceil(c.bruteHoursPerDay / 24), lang)} → {formatNumber(Math.ceil(c.gridHoursPerDay / 24), lang)}
+                    {cores(c.bruteHoursPerDay)} → {cores(c.gridHoursPerDay)}
                   </td>
                 ))}
               </tr>
               <tr className="border-t border-line">
-                <td className="py-3 pr-3 text-ice/80">
-                  {r.economics.cost}
-                </td>
+                <td className="py-3 pr-3 text-ice/80">{r.economics.cost}</td>
                 {costs.map((c) => (
                   <td key={c.n} className="mono py-3 pr-3 text-white">
                     {usd(c.bruteUsdPerYear)} → <span className="text-safe">{usd(c.gridUsdPerYear)}</span>
                   </td>
                 ))}
               </tr>
+              <tr className="border-t border-line">
+                <td className="py-3 pr-3 text-ice/80">{r.economics.saved}</td>
+                {costs.map((c) => (
+                  <td key={c.n} className="mono py-3 pr-3 text-safe">
+                    {formatPercent(c.saved, lang, 1)}
+                  </td>
+                ))}
+              </tr>
+              <tr className="border-t border-line">
+                <td className="py-3 pr-3 text-ice/80">{r.economics.sgp4}</td>
+                {sgp4Costs.map((c) => (
+                  <td key={c.n} className="mono py-3 pr-3 text-white">
+                    {usd(c.bruteUsdPerYear)} → <span className="text-safe">{usd(c.gridUsdPerYear)}</span> ({formatPercent(c.saved, lang, 1)})
+                  </td>
+                ))}
+              </tr>
             </tbody>
           </table>
           <p className="mt-4 text-xs leading-relaxed text-ice/45">
-            {r.economics.note} ({formatNumber(ns, lang, 2)} ns / check; {formatNumber(bruteChecks(40000), lang)} checks per window at N = 40,000)
+            {r.economics.note} ({formatNumber(ns, lang, 2)} ns / check; {formatNumber(bruteChecks(CATALOGUE_SIZES[0]), lang)} checks / 90 min, N = {formatNumber(CATALOGUE_SIZES[0], lang)})
           </p>
+        </div>
+
+        <div className="mt-16">
+          <SectionHead title={r.compareTitle} body={r.compareIntro} />
+          <div className="card mt-8 overflow-x-auto p-5 sm:p-7">
+            <table className="w-full min-w-[40rem] text-left text-sm">
+              <thead className="text-ice/50">
+                <tr>
+                  <th className="py-2 pr-4 font-normal">{r.compareHead.service}</th>
+                  <th className="py-2 pr-4 font-normal">{r.compareHead.what}</th>
+                  <th className="py-2 font-normal">{r.compareHead.price}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.compareRows.map((c, i) => (
+                  <tr key={c.name} className="border-t border-line align-top">
+                    <td className={`py-3 pr-4 font-semibold ${i === 0 ? 'text-orbit' : 'text-white'}`}>{c.name}</td>
+                    <td className="py-3 pr-4 leading-relaxed text-ice/75">{c.what}</td>
+                    <td className="py-3 leading-relaxed text-ice/85">{c.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 text-xs text-ice/45">{r.compareNote}</p>
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <SectionHead title={r.roiTitle} body={r.roiIntro} />
+          <div className="card mt-8 overflow-x-auto p-5 sm:p-7">
+            <table className="w-full min-w-[44rem] text-left text-sm">
+              <thead className="text-ice/50">
+                <tr>
+                  {[r.roiHead.case, r.roiHead.baseline, r.roiHead.chosen, r.roiHead.saved, r.roiHead.launch].map((h) => (
+                    <th key={h} className="py-2 pr-4 font-normal">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {roiRows.map((row) => (
+                  <tr key={row.name} className="border-t border-line align-top">
+                    <td className="py-3 pr-4 text-white">{row.name}</td>
+                    <td className="py-3 pr-4 text-ice/75">
+                      {row.baseline}
+                      <span className="mono block text-danger">{formatNumber(row.values.baselineKg, lang, 1)} kg</span>
+                    </td>
+                    <td className="py-3 pr-4 text-ice/75">
+                      {row.chosen}
+                      <span className="mono block text-orbit">{formatNumber(row.values.chosenKg, lang, 1)} kg</span>
+                    </td>
+                    <td className="mono py-3 pr-4 text-safe">
+                      {formatNumber(row.values.savedKg, lang, 1)} kg ({formatPercent(row.values.savedPercent, lang, 0)})
+                    </td>
+                    <td className="mono py-3 text-white">{usd(row.values.savedLaunchUsd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-4 text-xs leading-relaxed text-ice/45">{r.roiNote}</p>
+          </div>
         </div>
       </Section>
 

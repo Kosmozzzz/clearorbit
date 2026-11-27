@@ -25,7 +25,7 @@ header .qrs { position: relative; align-self: end; display: flex; gap: 8mm; just
 .qr svg { width: 100%; height: auto; display: block }
 .qr p { font-family: 'JetBrains Mono'; font-size: 12.5pt; margin-top: 2.5mm; font-weight: 700 }
 
-main { flex: 1; padding: 11mm 28mm 0; display: flex; flex-direction: column; gap: 9mm }
+main { flex: 1; padding: 9mm 28mm 0; display: flex; flex-direction: column; gap: 7mm }
 .row { display: grid; gap: 9mm }
 .card { background: #fff; border: 1px solid #d9dce8; border-radius: 6mm; padding: 7mm 9mm; }
 .card.dark { background: #070a18; color: #eef1ff; border: none }
@@ -53,7 +53,7 @@ ul.h li b.k { font-family: 'JetBrains Mono'; color: #ff6a2b }
 .method .tag { font-family: 'JetBrains Mono'; font-size: 13pt; letter-spacing: .12em; text-transform: uppercase; color: #5b6178 }
 .method.win { background: #fff4ee; border: .8mm solid #ff6a2b }
 .method.win .tag { color: #e2492b }
-.diag { width: 100%; height: 36mm; margin: 1mm 0 }
+.diag { width: 100%; height: 32mm; margin: 1mm 0 }
 .diag .dg { font-family: Manrope; font-size: 13px; fill: #5b6178; font-weight: 600 }
 .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-top: 5mm }
 .fact { background: #070a18; color: #fff; border-radius: 4mm; padding: 4mm 5mm }
@@ -67,7 +67,7 @@ ul.h li b.k { font-family: 'JetBrains Mono'; color: #ff6a2b }
 .hero p { font-size: 16.5pt; color: #c3c9e6; margin-top: 2mm; line-height: 1.28 }
 .chart { width: 100%; height: auto; display: block }
 .chart .ax { font-family: 'JetBrains Mono'; font-size: 17px; fill: #5b6178 }
-.chart .val { font-family: 'Space Grotesk'; font-size: 19px; font-weight: 700; fill: #151a2e }
+.chart .val { font-family: 'Space Grotesk'; font-size: 19px; font-weight: 700; fill: #151a2e; paint-order: stroke; stroke: #fff; stroke-width: 6px }
 .chart .lab { font-family: Manrope; font-size: 20px; font-weight: 700; fill: #151a2e }
 .legend { display: flex; gap: 7mm; font-size: 15pt; margin: 1mm 0 2mm; flex-wrap: wrap }
 .legend i { display: inline-block; width: 6mm; height: 6mm; border-radius: 1.5mm; vertical-align: -0.8mm; margin-right: 2mm }
@@ -77,7 +77,7 @@ th, td { text-align: left; padding: 2.2mm 2mm; border-bottom: 1px solid #d9dce8 
 th { font-family: 'JetBrains Mono'; font-size: 12.5pt; text-transform: uppercase; letter-spacing: .08em; color: #5b6178; font-weight: 700 }
 td.ok { color: #13a36b; font-weight: 800 }
 
-.shots { display: grid; grid-template-columns: 1.15fr 1.05fr .9fr 1.15fr; gap: 5mm; align-items: start }
+.shots { display: grid; grid-template-columns: 1.07fr .95fr .9fr 1.12fr .96fr; gap: 4mm; align-items: start }
 .refsbar { display: flex; flex-wrap: wrap; gap: 1.5mm 7mm; font-size: 13.5pt; color: #3a4060; padding: 0 2mm }
 .refsbar b { font-family: 'Space Grotesk'; color: #151a2e }
 .shot .crop { overflow: hidden; border-radius: 3.5mm; background: #03040b; border: 1px solid #1d2240 }
@@ -90,7 +90,7 @@ ul.dots li { padding-left: 7mm; position: relative; font-size: 18.5pt; line-heig
 ul.dots li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: #ff6a2b }
 .card.dark ul.dots li { color: #dfe4ff }
 ol.refs { padding-left: 7mm; font-size: 13.5pt; line-height: 1.3; display: grid; gap: 1.6mm; color: #3a4060 }
-footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 13pt; color: #5b6178 }
+footer { padding: 5mm 28mm 7mm; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 13pt; color: #5b6178 }
 </style></head>
 <body><div class="page">
 
@@ -108,7 +108,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
     <div class="who">
       <p><b>Cosmin Marandici</b>Author · grade 12 C</p>
       <p><b>Liceul Teoretic „Orizont”</b>filiala Durlești, Chișinău</p>
-      <p><b>Azamat Jayush</b>Supervisor</p>
+      <p><b>Azamat Jauysh</b>Supervisor</p>
     </div>
   </div>
   <div class="qrs">
@@ -123,7 +123,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
   <div class="row" style="grid-template-columns: 1.1fr 1fr">
     <section class="card">
       <h2><span class="n">01</span>The problem: orbit is filling up</h2>
-      <p>Satellites run our phones, maps, weather forecasts and banks. Their orbits are crowded with dead satellites and fragments moving at <b>7–8 km/s</b> — a 30 g bolt hits like 2.6 cars crashing.</p>
+      <p>Satellites run our phones, maps, weather forecasts and banks. Their orbits are crowded with dead satellites and fragments moving at <b>7–8 km/s</b>. Meeting at 10 km/s, a 30 g bolt hits like 2.6 cars crashing.</p>
       <div class="stats">
         <div class="stat"><p class="num">40,500</p><p>objects &gt; 10 cm, tracked by radar</p></div>
         <div class="stat"><p class="num">1.1 M</p><p>objects of 1–10 cm, mostly untracked</p></div>
@@ -161,7 +161,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
       <div class="fact"><p class="num">300</p><p>timed runs, order rotated, warm-up first</p></div>
       <div class="fact"><p class="num">10 km</p><p>alert distance, 90-min window</p></div>
       <div class="fact"><p class="num">45 %</p><p>objects in one 550 km constellation shell</p></div>
-      <div class="fact"><p class="num">37</p><p>automated tests, one shared event definition</p></div>
+      <div class="fact"><p class="num">60</p><p>automated tests, one shared event definition</p></div>
     </div>
   </section>
 
@@ -177,53 +177,65 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
       <div>
         <p class="figt">Fig. 1 — Speed-up over brute force (geometric mean, 95 % CI)</p>
         <div class="legend"><span><i style="background:#6d4aff"></i>Apogee–perigee filter</span><span><i style="background:#ff6a2b"></i>Spatial hash grid</span></div>
-        <svg viewBox="0 0 760 300" class="chart"><line x1="70" x2="740" y1="248" y2="248" stroke="#d9dce8" stroke-width="1"/><text x="58" y="254" text-anchor="end" class="ax">0×</text><line x1="70" x2="740" y1="216.85714285714286" y2="216.85714285714286" stroke="#d9dce8" stroke-width="1"/><text x="58" y="222.85714285714286" text-anchor="end" class="ax">1×</text><line x1="70" x2="740" y1="185.71428571428572" y2="185.71428571428572" stroke="#d9dce8" stroke-width="1"/><text x="58" y="191.71428571428572" text-anchor="end" class="ax">2×</text><line x1="70" x2="740" y1="154.57142857142856" y2="154.57142857142856" stroke="#d9dce8" stroke-width="1"/><text x="58" y="160.57142857142856" text-anchor="end" class="ax">3×</text><line x1="70" x2="740" y1="123.42857142857143" y2="123.42857142857143" stroke="#d9dce8" stroke-width="1"/><text x="58" y="129.42857142857144" text-anchor="end" class="ax">4×</text><line x1="70" x2="740" y1="92.28571428571428" y2="92.28571428571428" stroke="#d9dce8" stroke-width="1"/><text x="58" y="98.28571428571428" text-anchor="end" class="ax">5×</text><line x1="70" x2="740" y1="61.14285714285715" y2="61.14285714285715" stroke="#d9dce8" stroke-width="1"/><text x="58" y="67.14285714285715" text-anchor="end" class="ax">6×</text><line x1="70" x2="740" y1="30" y2="30" stroke="#d9dce8" stroke-width="1"/><text x="58" y="36" text-anchor="end" class="ax">7×</text><line x1="70" x2="740" y1="123.42857142857143" y2="123.42857142857143" stroke="#e2492b" stroke-width="2.5" stroke-dasharray="8 6"/><text x="78" y="113.42857142857143" text-anchor="start" class="ax" fill="#e2492b" style="fill:#e2492b;font-weight:700">H2 target: 4×</text><line x1="70" x2="740" y1="216.85714285714286" y2="216.85714285714286" stroke="#5b6178" stroke-width="2"/><rect x="96.15" y="179.8700499944425" width="53.6" height="68.1299500055575" rx="4" fill="#6d4aff"/><line x1="122.95" x2="122.95" y1="173.01000486330446" y2="186.10254182176362" stroke="#070a18" stroke-width="2.5"/><text x="122.95" y="163.01000486330446" text-anchor="middle" class="val">2.19×</text><rect x="157.75" y="217.63829533535187" width="53.6" height="30.36170466464813" rx="4" fill="#ff6a2b"/><line x1="184.55" x2="184.55" y1="215.30844265861532" y2="219.80210472945703" stroke="#070a18" stroke-width="2.5"/><text x="184.55" y="205.30844265861532" text-anchor="middle" class="val">0.97×</text><text x="153.75" y="278" text-anchor="middle" class="ax">N = 250</text><rect x="263.65" y="173.82145582469127" width="53.6" height="74.17854417530873" rx="4" fill="#6d4aff"/><line x1="290.45" x2="290.45" y1="172.65024877763796" y2="174.9744580877232" stroke="#070a18" stroke-width="2.5"/><text x="290.45" y="162.65024877763796" text-anchor="middle" class="val">2.38×</text><rect x="325.25" y="193.57771617657514" width="53.6" height="54.42228382342486" rx="4" fill="#ff6a2b"/><line x1="352.05" x2="352.05" y1="192.88006070248312" y2="194.26654139492427" stroke="#070a18" stroke-width="2.5"/><text x="352.05" y="182.88006070248312" text-anchor="middle" class="val">1.75×</text><text x="321.25" y="278" text-anchor="middle" class="ax">N = 500</text><rect x="431.15" y="168.15265622399698" width="53.6" height="79.84734377600302" rx="4" fill="#6d4aff"/><line x1="457.95" x2="457.95" y1="167.5345147163029" y2="168.76604912522728" stroke="#070a18" stroke-width="2.5"/><text x="457.95" y="157.5345147163029" text-anchor="middle" class="val">2.56×</text><rect x="492.75" y="145.87822084857413" width="53.6" height="102.12177915142587" rx="4" fill="#ff6a2b"/><line x1="519.55" x2="519.55" y1="145.4961637567082" y2="146.25885391938098" stroke="#070a18" stroke-width="2.5"/><text x="519.55" y="135.4961637567082" text-anchor="middle" class="val">3.28×</text><text x="488.75" y="278" text-anchor="middle" class="ax">N = 1,000</text><rect x="598.65" y="167.16780359664773" width="53.6" height="80.83219640335227" rx="4" fill="#6d4aff"/><line x1="625.4499999999999" x2="625.4499999999999" y1="166.51020819174008" y2="167.8200924262536" stroke="#070a18" stroke-width="2.5"/><text x="625.4499999999999" y="156.51020819174008" text-anchor="middle" class="val">2.60×</text><rect x="660.25" y="58.36265658344962" width="53.6" height="189.63734341655038" rx="4" fill="#ff6a2b"/><line x1="687.05" x2="687.05" y1="57.58270662589199" y2="59.13941186301602" stroke="#070a18" stroke-width="2.5"/><text x="687.05" y="47.58270662589199" text-anchor="middle" class="val">6.09×</text><text x="656.25" y="278" text-anchor="middle" class="ax">N = 2,000</text></svg>
+        <svg viewBox="0 0 760 248" class="chart"><line x1="70" x2="740" y1="196" y2="196" stroke="#d9dce8" stroke-width="1"/><text x="58" y="202" text-anchor="end" class="ax">0×</text><line x1="70" x2="740" y1="172.2857142857143" y2="172.2857142857143" stroke="#d9dce8" stroke-width="1"/><text x="58" y="178.2857142857143" text-anchor="end" class="ax">1×</text><line x1="70" x2="740" y1="148.57142857142856" y2="148.57142857142856" stroke="#d9dce8" stroke-width="1"/><text x="58" y="154.57142857142856" text-anchor="end" class="ax">2×</text><line x1="70" x2="740" y1="124.85714285714285" y2="124.85714285714285" stroke="#d9dce8" stroke-width="1"/><text x="58" y="130.85714285714283" text-anchor="end" class="ax">3×</text><line x1="70" x2="740" y1="101.14285714285715" y2="101.14285714285715" stroke="#d9dce8" stroke-width="1"/><text x="58" y="107.14285714285715" text-anchor="end" class="ax">4×</text><line x1="70" x2="740" y1="77.42857142857142" y2="77.42857142857142" stroke="#d9dce8" stroke-width="1"/><text x="58" y="83.42857142857142" text-anchor="end" class="ax">5×</text><line x1="70" x2="740" y1="53.71428571428572" y2="53.71428571428572" stroke="#d9dce8" stroke-width="1"/><text x="58" y="59.71428571428572" text-anchor="end" class="ax">6×</text><line x1="70" x2="740" y1="30" y2="30" stroke="#d9dce8" stroke-width="1"/><text x="58" y="36" text-anchor="end" class="ax">7×</text><line x1="70" x2="740" y1="101.14285714285715" y2="101.14285714285715" stroke="#e2492b" stroke-width="2.5" stroke-dasharray="8 6"/><text x="78" y="91.14285714285715" text-anchor="start" class="ax" fill="#e2492b" style="fill:#e2492b;font-weight:700">H2 target: 4×</text><line x1="70" x2="740" y1="172.2857142857143" y2="172.2857142857143" stroke="#5b6178" stroke-width="2"/><rect x="96.15" y="144.1212307297131" width="53.6" height="51.87876927028691" rx="4" fill="#6d4aff"/><line x1="122.95" x2="122.95" y1="138.89752663903" y2="148.86707313033378" stroke="#070a18" stroke-width="2.5"/><text x="122.95" y="128.89752663903" text-anchor="middle" class="val">2.19×</text><rect x="157.75" y="172.88053681499272" width="53.6" height="23.119463185007277" rx="4" fill="#ff6a2b"/><line x1="184.55" x2="184.55" y1="171.10642881344103" y2="174.52820818848562" stroke="#070a18" stroke-width="2.5"/><text x="184.55" y="161.10642881344103" text-anchor="middle" class="val">0.97×</text><text x="153.75" y="226" text-anchor="middle" class="ax">N = 250</text><rect x="263.65" y="139.51542049036124" width="53.6" height="56.48457950963876" rx="4" fill="#6d4aff"/><line x1="290.45" x2="290.45" y1="138.62358393159587" y2="140.39339469065163" stroke="#070a18" stroke-width="2.5"/><text x="290.45" y="128.62358393159587" text-anchor="middle" class="val">2.38×</text><rect x="325.25" y="154.5591783729884" width="53.6" height="41.44082162701159" rx="4" fill="#ff6a2b"/><line x1="352.05" x2="352.05" y1="154.02793613124862" y2="155.0836966585203" stroke="#070a18" stroke-width="2.5"/><text x="352.05" y="144.02793613124862" text-anchor="middle" class="val">1.75×</text><text x="321.25" y="226" text-anchor="middle" class="ax">N = 500</text><rect x="431.15" y="135.1988116201078" width="53.6" height="60.80118837989221" rx="4" fill="#6d4aff"/><line x1="457.95" x2="457.95" y1="134.7281167105793" y2="135.66589061829234" stroke="#070a18" stroke-width="2.5"/><text x="457.95" y="124.72811671057929" text-anchor="middle" class="val">2.56×</text><rect x="492.75" y="118.23754431588672" width="53.6" height="77.76245568411328" rx="4" fill="#ff6a2b"/><line x1="519.55" x2="519.55" y1="117.9466201083191" y2="118.52738417714332" stroke="#070a18" stroke-width="2.5"/><text x="519.55" y="107.9466201083191" text-anchor="middle" class="val">3.28×</text><text x="488.75" y="226" text-anchor="middle" class="ax">N = 1,000</text><rect x="598.65" y="134.44887796808956" width="53.6" height="61.55112203191044" rx="4" fill="#6d4aff"/><line x1="625.4499999999999" x2="625.4499999999999" y1="133.94814018270117" y2="134.94557496678027" stroke="#070a18" stroke-width="2.5"/><text x="625.4499999999999" y="123.94814018270117" text-anchor="middle" class="val">2.60×</text><rect x="660.25" y="51.597252260791905" width="53.6" height="144.4027477392081" rx="4" fill="#ff6a2b"/><line x1="687.05" x2="687.05" y1="51.00334541237646" y2="52.18872646449843" stroke="#070a18" stroke-width="2.5"/><text x="687.05" y="41.00334541237646" text-anchor="middle" class="val">6.09×</text><text x="656.25" y="226" text-anchor="middle" class="ax">N = 2,000</text></svg>
         <p class="small mute">Honest finding: at 250 objects the grid is <b>not</b> faster (0.97×) — building the cells costs as much as checking every pair. Its advantage grows with the catalogue.</p>
       </div>
       <div>
         <p class="figt">Fig. 2 — Time per 90-min window as the sky fills up (log–log)</p>
         <div class="legend"><span><i style="background:#8a90a6"></i>Brute force (estimated)</span><span><i style="background:#6d4aff"></i>Apogee filter</span><span><i style="background:#ff6a2b"></i>Grid</span></div>
-        <svg viewBox="0 0 760 300" class="chart"><line x1="90" x2="545" y1="240" y2="240" stroke="#d9dce8"/><text x="78" y="246" text-anchor="end" class="ax">0.1 s</text><line x1="90" x2="545" y1="185" y2="185" stroke="#d9dce8"/><text x="78" y="191" text-anchor="end" class="ax">1 s</text><line x1="90" x2="545" y1="130" y2="130" stroke="#d9dce8"/><text x="78" y="136" text-anchor="end" class="ax">10 s</text><line x1="90" x2="545" y1="75" y2="75" stroke="#d9dce8"/><text x="78" y="81" text-anchor="end" class="ax">100 s</text><line x1="90" x2="545" y1="20" y2="20" stroke="#d9dce8"/><text x="78" y="26" text-anchor="end" class="ax">1,000 s</text><text x="90" y="274" text-anchor="middle" class="ax">1k</text><text x="203.75" y="274" text-anchor="middle" class="ax">2k</text><text x="317.5" y="274" text-anchor="middle" class="ax">4k</text><text x="431.25" y="274" text-anchor="middle" class="ax">8k</text><text x="545" y="274" text-anchor="middle" class="ax">16k</text><text x="317.5" y="292" text-anchor="middle" class="ax">objects in the catalogue (log scale)</text><polyline points="90,196.27632880097437 203.75,163.151077215388 317.5,130.0318039030218 431.25,96.91551804547915 545,63.800725495187876" fill="none" stroke="#8a90a6" stroke-width="5" stroke-dasharray="10 8" stroke-linejoin="round"/><circle cx="90" cy="196.27632880097437" r="7" fill="#8a90a6"/><circle cx="203.75" cy="163.151077215388" r="7" fill="#8a90a6"/><circle cx="317.5" cy="130.0318039030218" r="7" fill="#8a90a6"/><circle cx="431.25" cy="96.91551804547915" r="7" fill="#8a90a6"/><circle cx="545" cy="63.800725495187876" r="7" fill="#8a90a6"/><text x="561" y="70.80072549518788" text-anchor="start" class="val" style="fill:#8a90a6">Brute (est.) 160 s</text><polyline points="90,218.40355339751503 203.75,186.328108565124 317.5,152.38560835515892 431.25,118.86934538646118 545,83.77296627483832" fill="none" stroke="#6d4aff" stroke-width="5" stroke-dasharray="" stroke-linejoin="round"/><circle cx="90" cy="218.40355339751503" r="7" fill="#6d4aff"/><circle cx="203.75" cy="186.328108565124" r="7" fill="#6d4aff"/><circle cx="317.5" cy="152.38560835515892" r="7" fill="#6d4aff"/><circle cx="431.25" cy="118.86934538646118" r="7" fill="#6d4aff"/><circle cx="545" cy="83.77296627483832" r="7" fill="#6d4aff"/><text x="561" y="90.77296627483832" text-anchor="start" class="val" style="fill:#6d4aff">Apogee filter 69 s</text><polyline points="90,223.89633258071274 203.75,206.4551062360675 317.5,187.1478860604079 431.25,168.5675211619675 545,149.8332586223309" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-dasharray="" stroke-linejoin="round"/><circle cx="90" cy="223.89633258071274" r="7" fill="#ff6a2b"/><circle cx="203.75" cy="206.4551062360675" r="7" fill="#ff6a2b"/><circle cx="317.5" cy="187.1478860604079" r="7" fill="#ff6a2b"/><circle cx="431.25" cy="168.5675211619675" r="7" fill="#ff6a2b"/><circle cx="545" cy="149.8332586223309" r="7" fill="#ff6a2b"/><text x="561" y="156.8332586223309" text-anchor="start" class="val" style="fill:#ff6a2b">Grid 4.4 s</text></svg>
+        <svg viewBox="0 0 760 248" class="chart"><line x1="90" x2="545" y1="188" y2="188" stroke="#d9dce8"/><text x="78" y="194" text-anchor="end" class="ax">0.1 s</text><line x1="90" x2="545" y1="146" y2="146" stroke="#d9dce8"/><text x="78" y="152" text-anchor="end" class="ax">1 s</text><line x1="90" x2="545" y1="104" y2="104" stroke="#d9dce8"/><text x="78" y="110" text-anchor="end" class="ax">10 s</text><line x1="90" x2="545" y1="62" y2="62" stroke="#d9dce8"/><text x="78" y="68" text-anchor="end" class="ax">100 s</text><line x1="90" x2="545" y1="20" y2="20" stroke="#d9dce8"/><text x="78" y="26" text-anchor="end" class="ax">1,000 s</text><text x="90" y="222" text-anchor="middle" class="ax">1k</text><text x="203.75" y="222" text-anchor="middle" class="ax">2k</text><text x="317.5" y="222" text-anchor="middle" class="ax">4k</text><text x="431.25" y="222" text-anchor="middle" class="ax">8k</text><text x="545" y="222" text-anchor="middle" class="ax">16k</text><text x="317.5" y="240" text-anchor="middle" class="ax">objects in the catalogue (log scale)</text><polyline points="90,154.61101472074407 203.75,129.3153680553872 317.5,104.024286616853 431.25,78.73548650745681 545,53.44782674177983" fill="none" stroke="#8a90a6" stroke-width="5" stroke-dasharray="10 8" stroke-linejoin="round"/><circle cx="90" cy="154.61101472074407" r="7" fill="#8a90a6"/><circle cx="203.75" cy="129.3153680553872" r="7" fill="#8a90a6"/><circle cx="317.5" cy="104.024286616853" r="7" fill="#8a90a6"/><circle cx="431.25" cy="78.73548650745681" r="7" fill="#8a90a6"/><circle cx="545" cy="53.44782674177983" r="7" fill="#8a90a6"/><text x="561" y="60.44782674177983" text-anchor="start" class="val" style="fill:#8a90a6">Brute (est.) 160 s</text><polyline points="90,171.50816804901146 203.75,147.01419199518563 317.5,121.09446456212136 431.25,95.5002273860249 545,68.69935606442199" fill="none" stroke="#6d4aff" stroke-width="5" stroke-dasharray="" stroke-linejoin="round"/><circle cx="90" cy="171.50816804901146" r="7" fill="#6d4aff"/><circle cx="203.75" cy="147.01419199518563" r="7" fill="#6d4aff"/><circle cx="317.5" cy="121.09446456212136" r="7" fill="#6d4aff"/><circle cx="431.25" cy="95.5002273860249" r="7" fill="#6d4aff"/><circle cx="545" cy="68.69935606442199" r="7" fill="#6d4aff"/><text x="561" y="75.69935606442199" text-anchor="start" class="val" style="fill:#6d4aff">Apogee filter 69 s</text><polyline points="90,175.7026539707261 203.75,162.38389930754246 317.5,147.64020390067512 431.25,133.45156161459337 545,119.14539749341633" fill="none" stroke="#ff6a2b" stroke-width="5" stroke-dasharray="" stroke-linejoin="round"/><circle cx="90" cy="175.7026539707261" r="7" fill="#ff6a2b"/><circle cx="203.75" cy="162.38389930754246" r="7" fill="#ff6a2b"/><circle cx="317.5" cy="147.64020390067512" r="7" fill="#ff6a2b"/><circle cx="431.25" cy="133.45156161459337" r="7" fill="#ff6a2b"/><circle cx="545" cy="119.14539749341633" r="7" fill="#ff6a2b"/><text x="561" y="126.14539749341633" text-anchor="start" class="val" style="fill:#ff6a2b">Grid 4.4 s</text></svg>
         <p class="small mute">Exploratory sweep to 16,000 objects; all methods agreed on every event. At 16,000 the grid is ≈ 37× faster than brute force.</p>
       </div>
     </div>
+    <p class="figt" style="margin-top:5mm">Experiment 2 (pre-registered, 200 new scenarios, 1,000 runs): H5–H10 all supported</p>
+    <div class="facts" style="margin-top:2mm">
+      <div class="fact"><p class="num">13.5×</p><p>grid on typed arrays vs brute force at 2,000 (first grid: 6.2×)</p></div>
+      <div class="fact"><p class="num">2.4×</p><p>even at 250 objects (first grid: 0.99×)</p></div>
+      <div class="fact"><p class="num">3.1×</p><p>honest exception: sweep &amp; prune beats the grid at 250</p></div>
+      <div class="fact"><p class="num">63 %</p><p>classical filter on eccentric debris (circular: 75 %)</p></div>
+      <div class="fact"><p class="num">0</p><p>missed or false close approaches in every run</p></div>
+    </div>
+    <p class="small" style="margin-top:3mm"><b>Experiment 3, real orbits</b> (CelesTrak snapshot, SGP4; H11–H15 all supported): at 2,000 satellites the typed-array grid was <b>14.4×</b> faster than brute force; on all 15,036 low-orbit satellites every method found the same 13,170 close pairs (not collision warnings).</p>
   </section>
 
   <div class="row" style="grid-template-columns: 1.15fr 1fr">
     <section class="card">
       <h2><span class="n">05</span>Economic impact</h2>
-      <p class="small">Continuous screening, 16 windows a day; measured 4.62 ns per check; USD 0.05 per CPU-hour (AWS EC2 on-demand range, 2026).</p>
+      <p class="small">7-day operational lookahead (112 windows of 90 min), screened 3× a day (assumed); measured 4.62 ns per check; USD 0.05 per CPU-hour. Two-body lower bound (with measured SGP4 time the grid still saves 97.9–99.9 %); large catalogues extrapolated.</p>
       <p class="figt" style="margin-top:3mm">A future sky of 1,000,000 objects</p>
-      <svg viewBox="0 0 760 150" class="chart"><text x="184" y="48" text-anchor="end" class="lab">Brute force</text><rect x="200" y="14" width="330" height="50" rx="6" fill="#8a90a6"/><text x="544" y="48" class="val">2,775 CPU-h / day</text><text x="184" y="120" text-anchor="end" class="lab">Spatial hash grid</text><rect x="200" y="86" width="8" height="50" rx="6" fill="#ff6a2b"/><text x="222" y="120" class="val">2.1 CPU-h / day</text></svg>
+      <svg viewBox="0 0 760 150" class="chart"><text x="184" y="48" text-anchor="end" class="lab">Brute force</text><rect x="200" y="14" width="330" height="50" rx="6" fill="#8a90a6"/><text x="544" y="48" class="val">58,270 CPU-h / day</text><text x="184" y="120" text-anchor="end" class="lab">Spatial hash grid</text><rect x="200" y="86" width="8" height="50" rx="6" fill="#ff6a2b"/><text x="222" y="120" class="val">44 CPU-h / day</text></svg>
       <table>
-        <tr><th></th><th>Today · 40,000</th><th>Future · 1,000,000</th></tr>
-        <tr><td>Brute force</td><td>4.4 CPU-h/day · USD 81/yr</td><td>2,775 CPU-h/day · USD 50.6k/yr</td></tr>
-        <tr><td>Grid</td><td>0.05 CPU-h/day · USD 1/yr</td><td>2.1 CPU-h/day · USD 38/yr</td></tr>
+        <tr><th>Cloud cost / year</th><th>40,000 (today)</th><th>250,000</th><th>1,000,000</th></tr>
+        <tr><td>Brute force</td><td>USD 1,700</td><td>USD 66,500</td><td>USD 1,060,000</td></tr>
+        <tr><td>Grid</td><td>USD 21</td><td>USD 167</td><td>USD 799</td></tr>
+        <tr><td>Saved</td><td class="ok">98.8 %</td><td class="ok">99.7 %</td><td class="ok">99.9 %</td></tr>
       </table>
-      <p class="small" style="margin-top:3mm"><b>99.9 % less compute.</b> Brute force needs <b>116 cores running non-stop</b>; the grid fits on one school laptop.</p>
+      <p class="small" style="margin-top:3mm">At 1,000,000 objects brute force needs <b>2,428 cores</b> non-stop, the grid <b>2</b>. Official collision warnings such as EU SST are free for operators: ClearOrbit (open source, 0 €) is a research and teaching prototype, not a replacement.</p>
     </section>
     <div style="display:grid;gap:11mm;grid-template-rows:auto 1fr">
       <section class="card dark">
-        <h2 style="color:#fff"><span class="n">07</span>Conclusions</h2>
+        <h2 style="color:#fff"><span class="n">06</span>Conclusions</h2>
         <ul class="dots">
           <li>Spatial hashing finds <b>every</b> close approach brute force finds, doing 0.15 % of the work.</li>
           <li>Its advantage <b>grows</b> with the catalogue: 1.75× → 3.28× → 6.09×, ≈ 37× at 16,000.</li>
-          <li>1980s shell filters lose their power in crowded skies: screening must be <b>spatial</b>.</li>
+          <li>A typed-array version doubled the grid’s speed (13.5× at 2,000 objects).</li>
+          <li>1980s shell filters lose power in crowded skies, and more with eccentric debris: screening must be <b>spatial</b>.</li>
         </ul>
       </section>
       <section class="card">
-        <h2><span class="n">08</span>Responsible AI</h2>
-        <p class="small">An AI coding assistant (Claude Opus 5.5, Anthropic) helped write code and text. Every formula is checked against its source and covered by <b>37 automated tests</b>, which caught a real bug before the benchmark. Results come only from running <span class="mono">npm run benchmark</span>. No AI images; every prompt is logged in <span class="mono">docs/AI_USAGE.md</span>.</p>
+        <h2><span class="n">07</span>Responsible AI</h2>
+        <p class="small">An AI coding assistant (Claude Opus 5.5 and Sonnet 5.5, Anthropic) helped write code, text and the pre-registrations. The code is covered by <b>60 automated tests</b>, which caught a real bug before experiment 1. Results come only from running the benchmark scripts. No AI images; the prompts are logged in <span class="mono">docs/AI_USAGE.md</span>.</p>
       </section>
     </div>
   </div>
 
   <section class="card">
-    <h2><span class="n">06</span>The platform: four tools, one per UN solution <span class="small mute" style="font-family:Manrope;font-weight:500;margin-left:auto">React · TypeScript · Vite · EN / RO / RU · no tracking · Vercel</span></h2>
+    <h2><span class="n">08</span>The platform: four tools, one per UN solution <span class="small mute" style="font-family:Manrope;font-weight:500;margin-left:auto">React · TypeScript · Vite · EN / RO / RU · no tracking · Vercel</span></h2>
     <div class="shots">
       <figure class="shot"><div class="crop" style="aspect-ratio:1097/700"><img src="img/deorbit.png" style="width:131.26709206927984%;margin-left:-3.555150410209663%;margin-top:-50.592525068368275%"></div><figcaption><b>01 Deorbit planner</b> — lifetime, 25 / 5-year rules, propellant</figcaption></figure>
-      <figure class="shot"><div class="crop" style="aspect-ratio:1097/700"><img src="img/cleanup.png" style="width:131.26709206927984%;margin-left:-3.555150410209663%;margin-top:-53.600729261622604%"></div><figcaption><b>02 Clean-up mission</b> — your route vs greedy vs optimal</figcaption></figure>
-      <figure class="shot"><div class="crop" style="aspect-ratio:616/460"><img src="img/traffic.png" style="width:233.76623376623377%;margin-left:-84.4155844155844%;margin-top:-95.45454545454545%"></div><figcaption><b>03 Collision screener</b> — all 3 methods live, 3,000 objects</figcaption></figure>
+      <figure class="shot"><div class="crop" style="aspect-ratio:1097/790"><img src="img/cleanup.png" style="width:131.26709206927984%;margin-left:-3.555150410209663%;margin-top:-53.418413855970826%"></div><figcaption><b>02 Clean-up mission</b> — your route vs greedy vs optimal</figcaption></figure>
+      <figure class="shot"><div class="crop" style="aspect-ratio:616/464"><img src="img/traffic.png" style="width:233.76623376623377%;margin-left:-84.4155844155844%;margin-top:-95.12987012987013%"></div><figcaption><b>03 Collision screener</b> — 3,000 objects; red rings are close approaches</figcaption></figure>
+      <figure class="shot"><div class="crop" style="aspect-ratio:616/376"><img src="img/traffic.png" style="width:233.76623376623377%;margin-left:-84.4155844155844%;margin-top:-174.02597402597402%"></div><figcaption><b>All three methods</b> find the same 773 close approaches</figcaption></figure>
       <figure class="shot"><div class="crop" style="aspect-ratio:1176/830"><img src="img/home.png" style="width:122.44897959183673%;margin-left:0%;margin-top:-85.8843537414966%"></div><figcaption><b>Home</b> — Space Age story; <b>04 Space law</b> quiz &amp; pledge</figcaption></figure>
     </div>
   </section>
@@ -239,5 +251,5 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
   </section>
 </main>
 
-<footer><span>clearorbit-beryl.vercel.app · github.com/Kosmozzzz/clearorbit</span><span>Benchmark: Intel Core i7-9700K CPU @ 3.60GHz, Node v24.21.0 · 2026-11-20</span></footer>
+<footer><span>clearorbit-beryl.vercel.app · github.com/Kosmozzzz/clearorbit</span><span>Benchmarks: Intel Core i7-9700K CPU @ 3.60GHz (desktop), Node v24.21.0 · 2026-11-20 and 2026-11-27 · repeated on Apple M2: H1–H15 held · orbit data: CelesTrak</span></footer>
 </div></body></html>

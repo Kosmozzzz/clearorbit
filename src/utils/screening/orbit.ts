@@ -71,6 +71,129 @@ export function stateAt(o: CircularOrbit, t: number, out: { r: Vec3; v: Vec3 }):
   out.v.z = s * cu * si
 }
 
+/**
+ * One object on an elliptical (Keplerian) orbit. `a` is the semi-major axis in km, angles are in radians,
+ * `argp` is the argument of perigee and `m0` the mean anomaly at t = 0.
+ */
+export interface KeplerOrbit {
+  id: number
+  a: number
+  e: number
+  inc: number
+  raan: number
+  argp: number
+  m0: number
+}
+
+/**
+ * An orbit known only as a table of positions and velocities every `step` seconds (experiment 3: real TLEs
+ * propagated with SGP4 before screening). The radius range and top speed are those found in the table.
+ */
+export interface SampledOrbit {
+  id: number
+  /** x, y, z, vx, vy, vz for each sample (km, km/s). */
+  states: Float64Array
+  step: number
+  rMin: number
+  rMax: number
+  vMax: number
+}
+
+export type Orbit = CircularOrbit | KeplerOrbit | SampledOrbit
+
+export function isSampled(o: Orbit): o is SampledOrbit {
+  return 'states' in o
+}
+
+export function isKepler(o: Orbit): o is KeplerOrbit {
+  return 'e' in o
+}
+
+/** Closest distance to Earth's centre, km. */
+export function perigeeRadius(o: Orbit): number {
+  if (isSampled(o)) return o.rMin
+  return isKepler(o) ? o.a * (1 - o.e) : radiusOf(o.alt)
+}
+
+/** Farthest distance from Earth's centre, km. */
+export function apogeeRadius(o: Orbit): number {
+  if (isSampled(o)) return o.rMax
+  return isKepler(o) ? o.a * (1 + o.e) : radiusOf(o.alt)
+}
+
+/** The fastest the object ever moves, km/s: at perigee, from the vis-viva equation. */
+export function maxSpeed(o: Orbit): number {
+  if (isSampled(o)) return o.vMax
+  return isKepler(o) ? Math.sqrt(MU * (2 / perigeeRadius(o) - 1 / o.a)) : circularSpeed(o.alt)
+}
+
+/** Solves Kepler's equation M = E − e·sin E for the eccentric anomaly E with Newton's method (0 ≤ e < 1). */
+export function solveKepler(meanAnomaly: number, e: number): number {
+  const m = Math.atan2(Math.sin(meanAnomaly), Math.cos(meanAnomaly))
+  let E = e < 0.8 ? m : Math.PI * Math.sign(m || 1)
+  for (let k = 0; k < 50; k++) {
+    const step = (E - e * Math.sin(E) - m) / (1 - e * Math.cos(E))
+    E -= step
+    if (Math.abs(step) < 1e-12) break
+  }
+  return E
+}
+
+/** Position and velocity on an ellipse at time t (s): perifocal coordinates rotated by Ω, i and ω. */
+export function stateAtKepler(o: KeplerOrbit, t: number, out: { r: Vec3; v: Vec3 }): void {
+  const n = Math.sqrt(MU / (o.a * o.a * o.a))
+  const E = solveKepler(o.m0 + n * t, o.e)
+  const cE = Math.cos(E)
+  const sE = Math.sin(E)
+  const b = Math.sqrt(1 - o.e * o.e)
+  const xp = o.a * (cE - o.e)
+  const yp = o.a * b * sE
+  const rate = (o.a * n) / (1 - o.e * cE)
+  const vxp = -rate * sE
+  const vyp = rate * b * cE
+
+  const cO = Math.cos(o.raan)
+  const sO = Math.sin(o.raan)
+  const ci = Math.cos(o.inc)
+  const si = Math.sin(o.inc)
+  const cw = Math.cos(o.argp)
+  const sw = Math.sin(o.argp)
+  const px = cO * cw - sO * sw * ci
+  const py = sO * cw + cO * sw * ci
+  const pz = sw * si
+  const qx = -cO * sw - sO * cw * ci
+  const qy = -sO * sw + cO * cw * ci
+  const qz = cw * si
+
+  out.r.x = xp * px + yp * qx
+  out.r.y = xp * py + yp * qy
+  out.r.z = xp * pz + yp * qz
+  out.v.x = vxp * px + vyp * qx
+  out.v.y = vxp * py + vyp * qy
+  out.v.z = vxp * pz + vyp * qz
+}
+
+/** Reads a tabulated state. Only the sample times exist: there is no interpolation. */
+export function stateAtSample(o: SampledOrbit, t: number, out: { r: Vec3; v: Vec3 }): void {
+  const index = Math.round(t / o.step)
+  const k = index * 6
+  if (Math.abs(t - index * o.step) > 1e-9 || k < 0 || k + 5 >= o.states.length) throw new Error(`no sample at t = ${t} s`)
+  const a = o.states
+  out.r.x = a[k]
+  out.r.y = a[k + 1]
+  out.r.z = a[k + 2]
+  out.v.x = a[k + 3]
+  out.v.y = a[k + 4]
+  out.v.z = a[k + 5]
+}
+
+/** Position and velocity of any orbit at time t (s). */
+export function propagate(o: Orbit, t: number, out: { r: Vec3; v: Vec3 }): void {
+  if (isSampled(o)) stateAtSample(o, t, out)
+  else if (isKepler(o)) stateAtKepler(o, t, out)
+  else stateAt(o, t, out)
+}
+
 /** Angle between two orbital planes, radians (spherical law of cosines on the orbit normals). */
 export function planeAngle(inc1: number, raan1: number, inc2: number, raan2: number): number {
   const c = Math.cos(inc1) * Math.cos(inc2) + Math.sin(inc1) * Math.sin(inc2) * Math.cos(raan1 - raan2)

@@ -11,7 +11,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "benchmark": "node research/benchmark.ts"
+    "benchmark": "node research/benchmark.ts",
+    "benchmark:v2": "node research/benchmarkV2.ts",
+    "benchmark:v3": "node research/benchmarkV3.ts",
+    "docs:moldsef": "node docs/moldsef/build.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -27,6 +30,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.89.0",
+    "satellite.js": "^7.2.0",
     "typescript": "~6.0.2",
     "vite": "^8.3.5",
     "vitest": "^5.0.5"

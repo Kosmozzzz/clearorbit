@@ -3,7 +3,7 @@
 // Then print to PDF:          see docs/moldsef/poster/README.md
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '../../..')
@@ -17,7 +17,6 @@ const big = S.find((s) => s.n === 2000)
 const nsPerCheck = (big.methods.brute.msMedian * 1e6) / big.methods.brute.pairChecksMean
 const runs = bench.runs.length
 const fastRuns = bench.runs.filter((r) => r.method !== 'brute')
-const allRecall = fastRuns.every((r) => r.recall === 1 && r.precision === 1)
 const gridRed = S.map((s) => s.methods.grid.checkReduction.mean * 100)
 const apoRed = S.map((s) => s.methods.apogee.checkReduction.mean * 100)
 const sp = (m, n) => S.find((s) => s.n === n).methods[m].speedup
@@ -26,15 +25,18 @@ const scaling = bench.scaling
 const last = scaling[scaling.length - 1]
 const prev = scaling[scaling.length - 2]
 const gridExp = Math.log(last.grid.ms / prev.grid.ms) / Math.log(last.n / prev.n)
-const WINDOWS = 16
-const USD_CPU_H = 0.05
-const cost = (n) => {
-  const bruteH = ((n * (n - 1)) / 2) * 270 * nsPerCheck * 1e-9 * WINDOWS / 3600
-  const gridH = (last.grid.ms * (n / last.n) ** gridExp) / 1000 * WINDOWS / 3600
-  return { bruteH, gridH, bruteUsd: bruteH * 365 * USD_CPU_H, gridUsd: gridH * 365 * USD_CPU_H }
-}
-const c40 = cost(40000)
-const c1m = cost(1_000_000)
+// The economics come from the same module as the website (Node 24 runs TypeScript directly).
+const { screeningCost, RUNS_PER_DAY, WINDOWS_PER_RUN, USD_PER_CPU_HOUR } = await import(pathToFileURL(path.join(root, 'src/utils/economics.ts')).href)
+const [c40, c250, c1m] = [40000, 250000, 1_000_000].map((n) => screeningCost(n, nsPerCheck, scaling))
+const usd = (x) => `USD ${f(x < 10 ? x : Number(x.toPrecision(3)))}`
+
+const v2 = JSON.parse(fs.readFileSync(path.join(root, 'research/results/benchmark_v2_summary.json'), 'utf8'))
+const v2At = (catalogue, n) => v2.summary.find((s) => s.catalogue === catalogue && s.n === n)
+const v2All = Object.values(v2.verdicts).every(Boolean)
+const TESTS = 60
+const v3 = JSON.parse(fs.readFileSync(path.join(root, 'research/results/benchmark_v3_summary.json'), 'utf8'))
+const v3At = v3.summary.find((s) => s.n === 2000)
+const v3All = Object.values(v3.verdicts).every(Boolean)
 
 const f = (x, d = 0) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
 
@@ -46,7 +48,7 @@ const C = {
 
 // ---------- charts ----------
 function speedupChart() {
-  const W = 760, H = 300, L = 70, R = 20, T = 30, B = 52
+  const W = 760, H = 248, L = 70, R = 20, T = 30, B = 52
   const max = 7
   const y = (v) => T + (H - T - B) * (1 - v / max)
   const ns = S.map((s) => s.n)
@@ -75,7 +77,7 @@ function speedupChart() {
 }
 
 function scalingChart() {
-  const W = 760, H = 300, L = 90, R = 215, T = 20, B = 60
+  const W = 760, H = 248, L = 90, R = 215, T = 20, B = 60
   const xs = scaling.map((s) => s.n)
   const lx = (n) => L + (W - L - R) * (Math.log10(n) - Math.log10(1000)) / (Math.log10(16000) - Math.log10(1000))
   const lo = -1, hi = 3 // 0.1 s .. 1000 s
@@ -103,32 +105,13 @@ function scalingChart() {
   return `<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg>`
 }
 
-function checksChart() {
-  const W = 760, H = 250, L = 250, R = 150
-  const rows = [
-    ['Brute force', big.methods.brute.pairChecksMean, C.brute],
-    ['Apogee–perigee', big.methods.apogee.pairChecksMean, C.nebula],
-    ['Spatial hash grid', big.methods.grid.pairChecksMean, C.flare],
-  ]
-  const max = rows[0][1]
-  let g = ''
-  rows.forEach(([name, v, col], i) => {
-    const y = 20 + i * 76
-    const w = Math.max(6, (W - L - R) * (v / max))
-    g += `<text x="${L - 16}" y="${y + 36}" text-anchor="end" class="lab">${name}</text>`
-    g += `<rect x="${L}" y="${y + 6}" width="${w}" height="46" rx="6" fill="${col}"/>`
-    g += `<text x="${L + w + 14}" y="${y + 38}" class="val">${(v / 1e6).toFixed(v < 1e6 ? 2 : 0)} M</text>`
-  })
-  return `<svg viewBox="0 0 ${W} ${H}" class="chart">${g}</svg>`
-}
-
 function costChart() {
   const W = 760, H = 150, L = 200, R = 230
-  const rows = [['Brute force', c1m.bruteH, C.brute], ['Spatial hash grid', c1m.gridH, C.flare]]
+  const rows = [['Brute force', c1m.bruteHoursPerDay, C.brute], ['Spatial hash grid', c1m.gridHoursPerDay, C.flare]]
   let g = ''
   rows.forEach(([name, v, col], i) => {
     const y = 6 + i * 72
-    const w = Math.max(8, (W - L - R) * (v / c1m.bruteH))
+    const w = Math.max(8, (W - L - R) * (v / c1m.bruteHoursPerDay))
     g += `<text x="${L - 16}" y="${y + 42}" text-anchor="end" class="lab">${name}</text>`
     g += `<rect x="${L}" y="${y + 8}" width="${w}" height="50" rx="6" fill="${col}"/>`
     g += `<text x="${L + w + 14}" y="${y + 42}" class="val">${v < 10 ? v.toFixed(1) : f(v)} CPU-h / day</text>`
@@ -236,7 +219,7 @@ header .qrs { position: relative; align-self: end; display: flex; gap: 8mm; just
 .qr svg { width: 100%; height: auto; display: block }
 .qr p { font-family: 'JetBrains Mono'; font-size: 12.5pt; margin-top: 2.5mm; font-weight: 700 }
 
-main { flex: 1; padding: 11mm 28mm 0; display: flex; flex-direction: column; gap: 9mm }
+main { flex: 1; padding: 9mm 28mm 0; display: flex; flex-direction: column; gap: 7mm }
 .row { display: grid; gap: 9mm }
 .card { background: #fff; border: 1px solid ${C.line}; border-radius: 6mm; padding: 7mm 9mm; }
 .card.dark { background: ${C.ink}; color: #eef1ff; border: none }
@@ -264,7 +247,7 @@ ul.h li b.k { font-family: 'JetBrains Mono'; color: ${C.flare} }
 .method .tag { font-family: 'JetBrains Mono'; font-size: 13pt; letter-spacing: .12em; text-transform: uppercase; color: ${C.mute} }
 .method.win { background: #fff4ee; border: .8mm solid ${C.flare} }
 .method.win .tag { color: ${C.ember} }
-.diag { width: 100%; height: 36mm; margin: 1mm 0 }
+.diag { width: 100%; height: 32mm; margin: 1mm 0 }
 .diag .dg { font-family: Manrope; font-size: 13px; fill: ${C.mute}; font-weight: 600 }
 .facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-top: 5mm }
 .fact { background: ${C.ink}; color: #fff; border-radius: 4mm; padding: 4mm 5mm }
@@ -278,7 +261,7 @@ ul.h li b.k { font-family: 'JetBrains Mono'; color: ${C.flare} }
 .hero p { font-size: 16.5pt; color: #c3c9e6; margin-top: 2mm; line-height: 1.28 }
 .chart { width: 100%; height: auto; display: block }
 .chart .ax { font-family: 'JetBrains Mono'; font-size: 17px; fill: ${C.mute} }
-.chart .val { font-family: 'Space Grotesk'; font-size: 19px; font-weight: 700; fill: ${C.text} }
+.chart .val { font-family: 'Space Grotesk'; font-size: 19px; font-weight: 700; fill: ${C.text}; paint-order: stroke; stroke: #fff; stroke-width: 6px }
 .chart .lab { font-family: Manrope; font-size: 20px; font-weight: 700; fill: ${C.text} }
 .legend { display: flex; gap: 7mm; font-size: 15pt; margin: 1mm 0 2mm; flex-wrap: wrap }
 .legend i { display: inline-block; width: 6mm; height: 6mm; border-radius: 1.5mm; vertical-align: -0.8mm; margin-right: 2mm }
@@ -288,7 +271,7 @@ th, td { text-align: left; padding: 2.2mm 2mm; border-bottom: 1px solid ${C.line
 th { font-family: 'JetBrains Mono'; font-size: 12.5pt; text-transform: uppercase; letter-spacing: .08em; color: ${C.mute}; font-weight: 700 }
 td.ok { color: ${C.safe}; font-weight: 800 }
 
-.shots { display: grid; grid-template-columns: 1.15fr 1.05fr .9fr 1.15fr; gap: 5mm; align-items: start }
+.shots { display: grid; grid-template-columns: 1.07fr .95fr .9fr 1.12fr .96fr; gap: 4mm; align-items: start }
 .refsbar { display: flex; flex-wrap: wrap; gap: 1.5mm 7mm; font-size: 13.5pt; color: #3a4060; padding: 0 2mm }
 .refsbar b { font-family: 'Space Grotesk'; color: ${C.text} }
 .shot .crop { overflow: hidden; border-radius: 3.5mm; background: #03040b; border: 1px solid #1d2240 }
@@ -301,7 +284,7 @@ ul.dots li { padding-left: 7mm; position: relative; font-size: 18.5pt; line-heig
 ul.dots li::before { content: ''; position: absolute; left: 0; top: 3.2mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: ${C.flare} }
 .card.dark ul.dots li { color: #dfe4ff }
 ol.refs { padding-left: 7mm; font-size: 13.5pt; line-height: 1.3; display: grid; gap: 1.6mm; color: #3a4060 }
-footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 13pt; color: ${C.mute} }
+footer { padding: 5mm 28mm 7mm; display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 13pt; color: ${C.mute} }
 </style></head>
 <body><div class="page">
 
@@ -314,7 +297,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
     <div class="who">
       <p><b>Cosmin Marandici</b>Author · grade 12 C</p>
       <p><b>Liceul Teoretic „Orizont”</b>filiala Durlești, Chișinău</p>
-      <p><b>Azamat Jayush</b>Supervisor</p>
+      <p><b>Azamat Jauysh</b>Supervisor</p>
     </div>
   </div>
   <div class="qrs">
@@ -327,7 +310,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
   <div class="row" style="grid-template-columns: 1.1fr 1fr">
     <section class="card">
       <h2><span class="n">01</span>The problem: orbit is filling up</h2>
-      <p>Satellites run our phones, maps, weather forecasts and banks. Their orbits are crowded with dead satellites and fragments moving at <b>7–8 km/s</b> — a 30 g bolt hits like 2.6 cars crashing.</p>
+      <p>Satellites run our phones, maps, weather forecasts and banks. Their orbits are crowded with dead satellites and fragments moving at <b>7–8 km/s</b>. Meeting at 10 km/s, a 30 g bolt hits like 2.6 cars crashing.</p>
       <div class="stats">
         <div class="stat"><p class="num">40,500</p><p>objects &gt; 10 cm, tracked by radar</p></div>
         <div class="stat"><p class="num">1.1 M</p><p>objects of 1–10 cm, mostly untracked</p></div>
@@ -365,7 +348,7 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
       <div class="fact"><p class="num">${runs}</p><p>timed runs, order rotated, warm-up first</p></div>
       <div class="fact"><p class="num">10 km</p><p>alert distance, 90-min window</p></div>
       <div class="fact"><p class="num">45 %</p><p>objects in one 550 km constellation shell</p></div>
-      <div class="fact"><p class="num">37</p><p>automated tests, one shared event definition</p></div>
+      <div class="fact"><p class="num">${TESTS}</p><p>automated tests, one shared event definition</p></div>
     </div>
   </section>
 
@@ -391,43 +374,55 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
         <p class="small mute">Exploratory sweep to 16,000 objects; all methods agreed on every event. At 16,000 the grid is ≈ 37× faster than brute force.</p>
       </div>
     </div>
+    <p class="figt" style="margin-top:5mm">Experiment 2 (pre-registered, ${v2.design.scenarios} new scenarios, ${f(v2.runCount)} runs): ${v2All ? 'H5–H10 all supported' : 'H5–H10: see report'}</p>
+    <div class="facts" style="margin-top:2mm">
+      <div class="fact"><p class="num">${v2At('circular', 2000).methods.gridTyped.speedup.mean.toFixed(1)}×</p><p>grid on typed arrays vs brute force at 2,000 (first grid: ${v2At('circular', 2000).methods.grid.speedup.mean.toFixed(1)}×)</p></div>
+      <div class="fact"><p class="num">${v2At('circular', 250).methods.gridTyped.speedup.mean.toFixed(1)}×</p><p>even at 250 objects (first grid: ${v2At('circular', 250).methods.grid.speedup.mean.toFixed(2)}×)</p></div>
+      <div class="fact"><p class="num">${v2At('circular', 250).methods.sweep.speedup.mean.toFixed(1)}×</p><p>honest exception: sweep &amp; prune beats the grid at 250</p></div>
+      <div class="fact"><p class="num">${(v2At('eccentric', 2000).methods.apogee.checkReduction.mean * 100).toFixed(0)} %</p><p>classical filter on eccentric debris (circular: ${(v2At('circular', 2000).methods.apogee.checkReduction.mean * 100).toFixed(0)} %)</p></div>
+      <div class="fact"><p class="num">0</p><p>missed or false close approaches in every run</p></div>
+    </div>
+    <p class="small" style="margin-top:3mm"><b>Experiment 3, real orbits</b> (CelesTrak snapshot, SGP4; H11–H15 ${v3All ? 'all supported' : 'see report'}): at 2,000 satellites the typed-array grid was <b>${v3At.methods.gridTyped.speedup.mean.toFixed(1)}×</b> faster than brute force; on all ${f(v3.full.n)} low-orbit satellites every method found the same ${f(v3.full.methods.brute.events)} close pairs (not collision warnings).</p>
   </section>
 
   <div class="row" style="grid-template-columns: 1.15fr 1fr">
     <section class="card">
       <h2><span class="n">05</span>Economic impact</h2>
-      <p class="small">Continuous screening, 16 windows a day; measured ${nsPerCheck.toFixed(2)} ns per check; USD 0.05 per CPU-hour (AWS EC2 on-demand range, 2026).</p>
+      <p class="small">7-day operational lookahead (${WINDOWS_PER_RUN} windows of 90 min), screened ${RUNS_PER_DAY}× a day (assumed); measured ${nsPerCheck.toFixed(2)} ns per check; USD ${USD_PER_CPU_HOUR} per CPU-hour. Two-body lower bound (with measured SGP4 time the grid still saves 97.9–99.9 %); large catalogues extrapolated.</p>
       <p class="figt" style="margin-top:3mm">A future sky of 1,000,000 objects</p>
       ${costChart()}
       <table>
-        <tr><th></th><th>Today · 40,000</th><th>Future · 1,000,000</th></tr>
-        <tr><td>Brute force</td><td>${c40.bruteH.toFixed(1)} CPU-h/day · USD ${f(c40.bruteUsd)}/yr</td><td>${f(c1m.bruteH)} CPU-h/day · USD ${f(c1m.bruteUsd / 1000, 1)}k/yr</td></tr>
-        <tr><td>Grid</td><td>${c40.gridH.toFixed(2)} CPU-h/day · USD ${f(c40.gridUsd)}/yr</td><td>${c1m.gridH.toFixed(1)} CPU-h/day · USD ${f(c1m.gridUsd)}/yr</td></tr>
+        <tr><th>Cloud cost / year</th><th>40,000 (today)</th><th>250,000</th><th>1,000,000</th></tr>
+        <tr><td>Brute force</td><td>${usd(c40.bruteUsdPerYear)}</td><td>${usd(c250.bruteUsdPerYear)}</td><td>${usd(c1m.bruteUsdPerYear)}</td></tr>
+        <tr><td>Grid</td><td>${usd(c40.gridUsdPerYear)}</td><td>${usd(c250.gridUsdPerYear)}</td><td>${usd(c1m.gridUsdPerYear)}</td></tr>
+        <tr><td>Saved</td><td class="ok">${(c40.saved * 100).toFixed(1)} %</td><td class="ok">${(c250.saved * 100).toFixed(1)} %</td><td class="ok">${(c1m.saved * 100).toFixed(1)} %</td></tr>
       </table>
-      <p class="small" style="margin-top:3mm"><b>${((1 - c1m.gridH / c1m.bruteH) * 100).toFixed(1)} % less compute.</b> Brute force needs <b>${Math.round(c1m.bruteH / 24)} cores running non-stop</b>; the grid fits on one school laptop.</p>
+      <p class="small" style="margin-top:3mm">At 1,000,000 objects brute force needs <b>${f(Math.ceil(c1m.bruteHoursPerDay / 24))} cores</b> non-stop, the grid <b>${Math.ceil(c1m.gridHoursPerDay / 24)}</b>. Official collision warnings such as EU SST are free for operators: ClearOrbit (open source, 0 €) is a research and teaching prototype, not a replacement.</p>
     </section>
     <div style="display:grid;gap:11mm;grid-template-rows:auto 1fr">
       <section class="card dark">
-        <h2 style="color:#fff"><span class="n">07</span>Conclusions</h2>
+        <h2 style="color:#fff"><span class="n">06</span>Conclusions</h2>
         <ul class="dots">
           <li>Spatial hashing finds <b>every</b> close approach brute force finds, doing 0.15 % of the work.</li>
           <li>Its advantage <b>grows</b> with the catalogue: 1.75× → 3.28× → 6.09×, ≈ 37× at 16,000.</li>
-          <li>1980s shell filters lose their power in crowded skies: screening must be <b>spatial</b>.</li>
+          <li>A typed-array version doubled the grid’s speed (13.5× at 2,000 objects).</li>
+          <li>1980s shell filters lose power in crowded skies, and more with eccentric debris: screening must be <b>spatial</b>.</li>
         </ul>
       </section>
       <section class="card">
-        <h2><span class="n">08</span>Responsible AI</h2>
-        <p class="small">An AI coding assistant (Claude Opus 5.5, Anthropic) helped write code and text. Every formula is checked against its source and covered by <b>37 automated tests</b>, which caught a real bug before the benchmark. Results come only from running <span class="mono">npm run benchmark</span>. No AI images; every prompt is logged in <span class="mono">docs/AI_USAGE.md</span>.</p>
+        <h2><span class="n">07</span>Responsible AI</h2>
+        <p class="small">An AI coding assistant (Claude Opus 5.5 and Sonnet 5.5, Anthropic) helped write code, text and the pre-registrations. The code is covered by <b>${TESTS} automated tests</b>, which caught a real bug before experiment 1. Results come only from running the benchmark scripts. No AI images; the prompts are logged in <span class="mono">docs/AI_USAGE.md</span>.</p>
       </section>
     </div>
   </div>
 
   <section class="card">
-    <h2><span class="n">06</span>The platform: four tools, one per UN solution <span class="small mute" style="font-family:Manrope;font-weight:500;margin-left:auto">React · TypeScript · Vite · EN / RO / RU · no tracking · Vercel</span></h2>
+    <h2><span class="n">08</span>The platform: four tools, one per UN solution <span class="small mute" style="font-family:Manrope;font-weight:500;margin-left:auto">React · TypeScript · Vite · EN / RO / RU · no tracking · Vercel</span></h2>
     <div class="shots">
       ${shot('deorbit.png', 39, 555, 1097, 700, '<b>01 Deorbit planner</b> — lifetime, 25 / 5-year rules, propellant')}
-      ${shot('cleanup.png', 39, 588, 1097, 700, '<b>02 Clean-up mission</b> — your route vs greedy vs optimal')}
-      ${shot('traffic.png', 520, 588, 616, 460, '<b>03 Collision screener</b> — all 3 methods live, 3,000 objects')}
+      ${shot('cleanup.png', 39, 586, 1097, 790, '<b>02 Clean-up mission</b> — your route vs greedy vs optimal')}
+      ${shot('traffic.png', 520, 586, 616, 464, '<b>03 Collision screener</b> — 3,000 objects; red rings are close approaches')}
+      ${shot('traffic.png', 520, 1072, 616, 376, '<b>All three methods</b> find the same 773 close approaches')}
       ${shot('home.png', 0, 1010, 1176, 830, '<b>Home</b> — Space Age story; <b>04 Space law</b> quiz &amp; pledge')}
     </div>
   </section>
@@ -443,8 +438,8 @@ footer { padding: 8mm 28mm 10mm; display: flex; justify-content: space-between; 
   </section>
 </main>
 
-<footer><span>clearorbit-beryl.vercel.app · github.com/Kosmozzzz/clearorbit</span><span>Benchmark: ${bench.machine.cpu.replace(/\s+/g, ' ').replace('(R)', '').replace('(TM)', '')}, Node ${bench.machine.node} · ${bench.createdAt.slice(0, 10)}</span></footer>
+<footer><span>clearorbit-beryl.vercel.app · github.com/Kosmozzzz/clearorbit</span><span>Benchmarks: ${bench.machine.cpu.replace(/\s+/g, ' ').replace('(R)', '').replace('(TM)', '')} (desktop), Node ${bench.machine.node} · ${[...new Set([bench, v2, v3].map((b) => b.createdAt.slice(0, 10)))].join(' and ')} · repeated on Apple M2: H1–H15 held · orbit data: CelesTrak</span></footer>
 </div></body></html>`
 
 fs.writeFileSync(path.join(here, 'poster.html'), html)
-console.log('poster.html written', { nsPerCheck: nsPerCheck.toFixed(3), c1m, c40, gridExp: gridExp.toFixed(3) })
+console.log('poster.html written', { nsPerCheck: nsPerCheck.toFixed(3), c40, c1m, gridExp: gridExp.toFixed(3) })

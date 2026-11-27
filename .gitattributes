@@ -1,0 +1,5 @@
+# LF everywhere, so file hashes (e.g. the pre-registration SHA-256) are the same on Windows, macOS and Linux
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary

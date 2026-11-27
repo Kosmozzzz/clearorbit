@@ -34,7 +34,7 @@ export function AboutPage() {
           </div>
           <div className="card p-7">
             <p className="eyebrow">{a.supervisor}</p>
-            <p className="mt-3 text-lg font-semibold text-white">Azamat Jayush</p>
+            <p className="mt-3 text-lg font-semibold text-white">Azamat Jauysh</p>
           </div>
         </div>
 

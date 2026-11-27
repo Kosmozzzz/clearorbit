@@ -1,0 +1,508 @@
+{
+ "createdAt": "2026-11-27T19:48:50.107Z",
+ "machine": {
+  "platform": "darwin",
+  "release": "23.4.0",
+  "cpu": "Apple M2",
+  "node": "v26.13.1"
+ },
+ "preregistrationSha256": "3d19f8cb4ccc80eb8c2c260db5b4a185305cc6d7e4f062445646d636a72a5e82",
+ "data": {
+  "source": "https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle",
+  "fileSha256": "92e36f63484f9d93abcdd09c7be258bbaebe5afc51474493581eaed6cda4030b",
+  "records": 15819,
+  "unique": 15819,
+  "lowEarthOrbit": 15036,
+  "usable": 15036,
+  "windowStart": "2026-11-28T21:44:00.000Z",
+  "medianEpochAgeHours": 36.71338273335775,
+  "sgp4Ms": 2143.861417,
+  "sgp4NsPerState": 526.1324646187404
+ },
+ "design": {
+  "sizes": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "seeds": [
+   5001,
+   5002,
+   5003,
+   5004,
+   5005,
+   5006,
+   5007,
+   5008,
+   5009,
+   5010,
+   5011,
+   5012,
+   5013,
+   5014,
+   5015,
+   5016,
+   5017,
+   5018,
+   5019,
+   5020,
+   5021,
+   5022,
+   5023,
+   5024,
+   5025
+  ],
+  "options": {
+   "threshold": 10,
+   "window": 5400,
+   "step": 20
+  },
+  "scenarios": 100
+ },
+ "verdicts": {
+  "H11": true,
+  "H12": true,
+  "H13": true,
+  "H14": true,
+  "H15": true
+ },
+ "summary": [
+  {
+   "n": 250,
+   "events": {
+    "mean": 3.4,
+    "low": 2.705154060240689,
+    "high": 4.094845939759311
+   },
+   "methods": {
+    "brute": {
+     "msMedian": 33.09887499999968,
+     "pairChecksMean": 8403750,
+     "checkReduction": {
+      "mean": 0,
+      "low": 0,
+      "high": 0
+     },
+     "speedup": {
+      "mean": 1,
+      "low": 1,
+      "high": 1
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "apogee": {
+     "msMedian": 17.82983400000012,
+     "pairChecksMean": 3587511.6,
+     "checkReduction": {
+      "mean": 0.5731058634538152,
+      "low": 0.5611005356688139,
+      "high": 0.5851111912388165
+     },
+     "speedup": {
+      "mean": 1.8818842695275297,
+      "low": 1.7193044349054665,
+      "high": 2.0598378809450857
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "grid": {
+     "msMedian": 42.93349999999964,
+     "pairChecksMean": 14394.64,
+     "checkReduction": {
+      "mean": 0.9982871170608361,
+      "low": 0.9982424889136619,
+      "high": 0.9983317452080103
+     },
+     "speedup": {
+      "mean": 0.7670758381124335,
+      "low": 0.711521250972494,
+      "high": 0.8269680499516647
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "gridTyped": {
+     "msMedian": 11.708540999999968,
+     "pairChecksMean": 14394.64,
+     "checkReduction": {
+      "mean": 0.9982871170608361,
+      "low": 0.9982424889136619,
+      "high": 0.9983317452080103
+     },
+     "speedup": {
+      "mean": 2.6912650056642544,
+      "low": 2.443097087606063,
+      "high": 2.9646416294532867
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "sweep": {
+     "msMedian": 7.31833400000005,
+     "pairChecksMean": 392739.12,
+     "checkReduction": {
+      "mean": 0.9532662061579651,
+      "low": 0.9529959799527125,
+      "high": 0.9535364323632177
+     },
+     "speedup": {
+      "mean": 4.54572866760993,
+      "low": 4.1771453921884145,
+      "high": 4.946835022351241
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    }
+   },
+   "sweepOverTyped": {
+    "mean": 0.5920425970077261,
+    "low": 0.5437127156982161,
+    "high": 0.6446684555124572
+   }
+  },
+  {
+   "n": 500,
+   "events": {
+    "mean": 13.68,
+    "low": 12.376135624230802,
+    "high": 14.983864375769198
+   },
+   "methods": {
+    "brute": {
+     "msMedian": 132.151167,
+     "pairChecksMean": 33682500,
+     "checkReduction": {
+      "mean": 0,
+      "low": 0,
+      "high": 0
+     },
+     "speedup": {
+      "mean": 1,
+      "low": 1,
+      "high": 1
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "apogee": {
+     "msMedian": 70.2651249999999,
+     "pairChecksMean": 14434048.8,
+     "checkReduction": {
+      "mean": 0.5714674148296593,
+      "low": 0.5609796253664244,
+      "high": 0.5819552042928943
+     },
+     "speedup": {
+      "mean": 1.9092279244743822,
+      "low": 1.817915879336625,
+      "high": 2.0051264797372848
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "grid": {
+     "msMedian": 86.5671659999989,
+     "pairChecksMean": 57708.68,
+     "checkReduction": {
+      "mean": 0.998286686558302,
+      "low": 0.9982550002914214,
+      "high": 0.9983183728251825
+     },
+     "speedup": {
+      "mean": 1.5786997126536144,
+      "low": 1.4721375147634657,
+      "high": 1.692975525545962
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "gridTyped": {
+     "msMedian": 24.506917000000612,
+     "pairChecksMean": 57708.68,
+     "checkReduction": {
+      "mean": 0.998286686558302,
+      "low": 0.9982550002914214,
+      "high": 0.9983183728251825
+     },
+     "speedup": {
+      "mean": 5.602864251964211,
+      "low": 5.222889228181649,
+      "high": 6.010483174054917
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "sweep": {
+     "msMedian": 20.04962499999965,
+     "pairChecksMean": 1574918.68,
+     "checkReduction": {
+      "mean": 0.9532422272693534,
+      "low": 0.953033589083515,
+      "high": 0.9534508654551918
+     },
+     "speedup": {
+      "mean": 6.834460199476274,
+      "low": 6.363551941355388,
+      "high": 7.340216069372796
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    }
+   },
+   "sweepOverTyped": {
+    "mean": 0.8197961636229232,
+    "low": 0.8139562296230359,
+    "high": 0.8256779977003353
+   }
+  },
+  {
+   "n": 1000,
+   "events": {
+    "mean": 53.84,
+    "low": 51.2519492011168,
+    "high": 56.428050798883206
+   },
+   "methods": {
+    "brute": {
+     "msMedian": 520.0002499999973,
+     "pairChecksMean": 134865000,
+     "checkReduction": {
+      "mean": 0,
+      "low": 0,
+      "high": 0
+     },
+     "speedup": {
+      "mean": 1,
+      "low": 1,
+      "high": 1
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "apogee": {
+     "msMedian": 276.0738749999982,
+     "pairChecksMean": 57309217.2,
+     "checkReduction": {
+      "mean": 0.5750623423423424,
+      "low": 0.5684712038998465,
+      "high": 0.5816534807848384
+     },
+     "speedup": {
+      "mean": 1.7151077825602166,
+      "low": 1.565168540599867,
+      "high": 1.8794108298849568
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "grid": {
+     "msMedian": 172.17279199999757,
+     "pairChecksMean": 230963.68,
+     "checkReduction": {
+      "mean": 0.9982874453712972,
+      "low": 0.9982713426634315,
+      "high": 0.9983035480791629
+     },
+     "speedup": {
+      "mean": 2.9100962854199888,
+      "low": 2.845599630132902,
+      "high": 2.9760547832302375
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "gridTyped": {
+     "msMedian": 53.860749999999825,
+     "pairChecksMean": 230963.68,
+     "checkReduction": {
+      "mean": 0.9982874453712972,
+      "low": 0.9982713426634315,
+      "high": 0.9983035480791629
+     },
+     "speedup": {
+      "mean": 9.117319019757183,
+      "low": 8.78366120860089,
+      "high": 9.463651219451663
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "sweep": {
+     "msMedian": 59.58533399999942,
+     "pairChecksMean": 6328560,
+     "checkReduction": {
+      "mean": 0.9530748526304081,
+      "low": 0.9529138344547655,
+      "high": 0.9532358708060508
+     },
+     "speedup": {
+      "mean": 8.334865321981459,
+      "low": 8.074216287774997,
+      "high": 8.60392853740519
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    }
+   },
+   "sweepOverTyped": {
+    "mean": 1.0938771854791889,
+    "low": 1.0849042169670067,
+    "high": 1.1029243671455478
+   }
+  },
+  {
+   "n": 2000,
+   "events": {
+    "mean": 229.84,
+    "low": 222.2072174891721,
+    "high": 237.4727825108279
+   },
+   "methods": {
+    "brute": {
+     "msMedian": 2065.4244169999874,
+     "pairChecksMean": 539730000,
+     "checkReduction": {
+      "mean": 0,
+      "low": 0,
+      "high": 0
+     },
+     "speedup": {
+      "mean": 1,
+      "low": 1,
+      "high": 1
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "apogee": {
+     "msMedian": 1188.590000000011,
+     "pairChecksMean": 231221228.4,
+     "checkReduction": {
+      "mean": 0.5715983391695848,
+      "low": 0.5666884502623093,
+      "high": 0.5765082280768603
+     },
+     "speedup": {
+      "mean": 1.8177724535306448,
+      "low": 1.676490222168507,
+      "high": 1.9709609093578715
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "grid": {
+     "msMedian": 353.88104100000055,
+     "pairChecksMean": 935592.88,
+     "checkReduction": {
+      "mean": 0.9982665538695273,
+      "low": 0.9982554481620541,
+      "high": 0.9982776595770005
+     },
+     "speedup": {
+      "mean": 5.903918722750796,
+      "low": 5.604475305860921,
+      "high": 6.219361203785875
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "gridTyped": {
+     "msMedian": 133.21195799999987,
+     "pairChecksMean": 935592.88,
+     "checkReduction": {
+      "mean": 0.9982665538695273,
+      "low": 0.9982554481620541,
+      "high": 0.9982776595770005
+     },
+     "speedup": {
+      "mean": 15.12064257035903,
+      "low": 14.604688489007701,
+      "high": 15.654824265004777
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    },
+    "sweep": {
+     "msMedian": 195.67437499998778,
+     "pairChecksMean": 25397077.28,
+     "checkReduction": {
+      "mean": 0.9529448478313229,
+      "low": 0.9528136749738593,
+      "high": 0.9530760206887866
+     },
+     "speedup": {
+      "mean": 10.868854458581408,
+      "low": 10.042124030917401,
+      "high": 11.763646503281933
+     },
+     "minRecall": 1,
+     "minPrecision": 1
+    }
+   },
+   "sweepOverTyped": {
+    "mean": 1.3911900861291475,
+    "low": 1.299888341031413,
+    "high": 1.4889046963898063
+   }
+  }
+ ],
+ "full": {
+  "n": 15036,
+  "methods": {
+   "brute": {
+    "ms": 100338.644708,
+    "pairChecks": 30518945100,
+    "events": 13170,
+    "missed": 0,
+    "extra": 0
+   },
+   "apogee": {
+    "ms": 66810.320875,
+    "pairChecks": 13075132050,
+    "events": 13170,
+    "missed": 0,
+    "extra": 0
+   },
+   "grid": {
+    "ms": 3041.996207999997,
+    "pairChecks": 54185951,
+    "events": 13170,
+    "missed": 0,
+    "extra": 0
+   },
+   "gridTyped": {
+    "ms": 3094.614583000017,
+    "pairChecks": 54185951,
+    "events": 13170,
+    "missed": 0,
+    "extra": 0
+   },
+   "sweep": {
+    "ms": 8190.174249999982,
+    "pairChecks": 1449833639,
+    "events": 13170,
+    "missed": 0,
+    "extra": 0
+   }
+  },
+  "eventsFlyingTogether": 54,
+  "exampleNames": [
+   [
+    "ISS (ZARYA)",
+    "ISS (UNITY)"
+   ],
+   [
+    "ISS (ZARYA)",
+    "ISS (ZVEZDA)"
+   ],
+   [
+    "ISS (ZARYA)",
+    "ISS (DESTINY)"
+   ]
+  ]
+ },
+ "runCount": 500
+}

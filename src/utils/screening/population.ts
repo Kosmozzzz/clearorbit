@@ -1,4 +1,4 @@
-import { DEG, type CircularOrbit } from './orbit.ts'
+import { DEG, R_EARTH, type CircularOrbit, type Orbit } from './orbit.ts'
 import { mulberry32, uniform } from './random.ts'
 
 /**
@@ -66,6 +66,26 @@ export function makePopulation(n: number, seed: number, mix: PopulationMix = DEF
   }
 
   return out
+}
+
+/** Ranges for eccentric debris in experiment 2, km: a modelling choice, not fitted to a real fragment cloud. */
+export const ECCENTRIC_DEBRIS = { perigeeMin: 500, perigeeMax: 900, spreadMax: 800 } as const
+
+export type MixedObject = Orbit & { kind: PopulationClass }
+
+/**
+ * The circular catalogue with every debris object put on an ellipse (perigee 500–900 km, apogee up to 800 km
+ * higher). Same seed → the other objects are identical, so the two catalogues differ only in the debris.
+ */
+export function makeEccentricPopulation(n: number, seed: number, mix: PopulationMix = DEFAULT_MIX): MixedObject[] {
+  const rand = mulberry32((seed ^ 0x5eed) >>> 0)
+  return makePopulation(n, seed, mix).map((o) => {
+    if (o.kind !== 'debris') return o
+    const perigee = uniform(rand, ECCENTRIC_DEBRIS.perigeeMin, ECCENTRIC_DEBRIS.perigeeMax)
+    const apogee = perigee + uniform(rand, 0, ECCENTRIC_DEBRIS.spreadMax)
+    const a = R_EARTH + (perigee + apogee) / 2
+    return { id: o.id, kind: o.kind, a, e: (apogee - perigee) / (2 * a), inc: o.inc, raan: o.raan, argp: uniform(rand, 0, 2 * Math.PI), m0: o.u0 }
+  })
 }
 
 /** Splits n into whole counts per class; rounding leftovers go to the largest class so the total is exactly n. */

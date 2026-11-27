@@ -5,11 +5,8 @@ import { PageHeader } from '../components/PageHeader'
 import { useOrbit } from '../context/orbit'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatNumber } from '../utils/format'
+import { LAUNCH_USD_PER_KG } from '../utils/economics'
 import { EXHAUSTIVE_LIMIT, greedyRoute, optimalRoute, routeDv, routePropellant, START, TARGETS, type Target } from '../utils/removal'
-
-/** Price used to put the propellant figure in money terms; a rounded rideshare list price, stated on the page. */
-/** SpaceX rideshare list price, 2026: USD 350,000 for 50 kg, USD 7,000 per extra kg. */
-const USD_PER_KG = 7000
 
 /** Altitude–inclination map of the targets and the chosen route. */
 function RouteMap({ route, compare }: { route: Target[]; compare: Target[] | null }) {
@@ -152,7 +149,7 @@ export function CleanupPage() {
                 {bestDv !== null && (
                   <div className="card border-safe/30 p-6" role="status">
                     <p className="text-lg text-white">{saving > 1 ? fill(c.saving, { dv: kms(saving), kg: kg(savingKg) }) : c.savingNone}</p>
-                    {saving > 1 && <p className="mt-2 text-sm text-ice/60">{fill(c.launchCost, { usd: `USD ${formatNumber(savingKg * USD_PER_KG, lang)}` })}</p>}
+                    {saving > 1 && <p className="mt-2 text-sm text-ice/60">{fill(c.launchCost, { usd: `USD ${formatNumber(savingKg * LAUNCH_USD_PER_KG, lang)}` })}</p>}
                   </div>
                 )}
               </>
