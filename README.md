@@ -94,7 +94,7 @@ Against brute force, every faster method has **0 false negatives and 0 false pos
 
 **Cost to build (reported by the team):** USD 25 for the AI assistant, GitHub and Vercel free, about 14 working hours (an estimate, not priced). The software libraries and the orbit data have no licence fee. This is not the full economic cost (paper, section 6.0).
 
-Reproduce: `npm run benchmark` and `npm run benchmark:v2`. **Both overwrite the files in `research/results/`**, so copy them first if you want to keep the originals.
+Reproduce: `npm run benchmark`, `npm run benchmark:v2` and `npm run benchmark:v3`. **They overwrite the files in `research/results/`**, so copy them first if you want to keep the originals.
 
 ## 3. Software & hardware
 
