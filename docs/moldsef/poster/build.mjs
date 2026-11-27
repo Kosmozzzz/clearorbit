@@ -33,7 +33,7 @@ const usd = (x) => `USD ${f(x < 10 ? x : Number(x.toPrecision(3)))}`
 const v2 = JSON.parse(fs.readFileSync(path.join(root, 'research/results/benchmark_v2_summary.json'), 'utf8'))
 const v2At = (catalogue, n) => v2.summary.find((s) => s.catalogue === catalogue && s.n === n)
 const v2All = Object.values(v2.verdicts).every(Boolean)
-const TESTS = 60
+const TESTS = 62
 const v3 = JSON.parse(fs.readFileSync(path.join(root, 'research/results/benchmark_v3_summary.json'), 'utf8'))
 const v3At = v3.summary.find((s) => s.n === 2000)
 const v3All = Object.values(v3.verdicts).every(Boolean)

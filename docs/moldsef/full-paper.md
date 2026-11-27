@@ -130,7 +130,7 @@ The platform is a static web application (TypeScript, React 19, Vite, Tailwind C
 
 {{figArch}}
 
-60 automated tests (Vitest) cover the orbit mechanics, SGP4 tables from the real snapshot, a planted head-on encounter, agreement of every method with brute force on random circular and elliptical catalogues, equal pair-check counts for C and D, the economics, the statistics tables, the three translations and the pre-registration fingerprint.
+62 automated tests (Vitest) cover the orbit mechanics, SGP4 tables from the real snapshot, a planted head-on encounter, agreement of every method with brute force on random circular and elliptical catalogues, equal pair-check counts for C and D, the economics, the statistics tables, the three translations and the pre-registration fingerprint.
 
 ## 5. Results
 
@@ -211,7 +211,29 @@ All 1,800 runs were compared one by one: **pair checks and numbers of close appr
 
 **What this changes.** H2 holds on the second computer, but with a much smaller margin, so the speed-up of the first grid depends strongly on the machine and engine. In experiment 1 on the M2, grid C was slower than brute force at 250 objects (0.72× [0.67–0.77]); on the desktop it was about equal (0.97×). The two machines also differ in operating system and Node.js version, so the cause of a time difference cannot be assigned to the processor.
 
+### 5.6 Confusion matrices
+
+Each faster method is compared with brute force. The unit is one pair of objects in one scenario, added up over all scenarios; a **positive** is a pair that brute force reports as a close approach. The values come from the stored runs of the desktop PC.
+
+{{tableConfusion}}
+
+No method has a false negative or a false positive. Brute force is the reference of our shared definition, not real-world truth: the matrices show that the faster methods lose nothing, not that the predicted approaches really happen. True negatives are by far the largest group, so plain "accuracy" would be close to 100 % even for a poor method; recall and precision are the meaningful measures.
+
 ## 6. Economic analysis
+
+### 6.0 Cost to build and to run the prototype
+
+| Item | Cost | Basis |
+|---|---|---|
+| Programming tools and libraries (TypeScript, React, Vite, satellite.js and others) | No licence fee | Open-source software |
+| Orbit data (CelesTrak) | No fee | Public download, 27 November 2026 |
+| Source-code hosting (GitHub, public repository) | USD 0 (free) | Reported by the team |
+| Web hosting and address (Vercel, a vercel.app subdomain) | USD 0 (free plan) | Reported by the team; a static site with no server or database |
+| Computers | No purchase recorded for the project | Existing computers were used |
+| AI coding assistant (Claude Code) | USD 25 | Reported by the team; no receipt is kept in the project |
+| Working time | About 14 hours, not priced | Estimate reported by the team; not timed |
+
+The money paid that the team reports is **USD 25**, for the AI assistant. The working time is not converted into money, so this is **not** the full economic cost of building the prototype.
 
 ### 6.1 Compute cost of operational screening
 

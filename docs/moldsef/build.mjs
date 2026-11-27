@@ -135,6 +135,7 @@ const blocks = {
   tableV1: fig.tableV1(),
   tableV2: fig.tableV2(),
   tableScaling: fig.tableScaling(),
+  tableConfusion: fig.tableConfusion(),
   tableV3: fig.tableV3(),
   tableFull: fig.tableFull(),
   tableCostsSgp4: fig.tableCostsSgp4(),

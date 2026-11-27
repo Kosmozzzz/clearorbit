@@ -11,6 +11,12 @@ const load = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'))
 export const v1 = load('research/results/benchmark.json')
 export const v2 = load('research/results/benchmark_v2_summary.json')
 export const v3 = load('research/results/benchmark_v3_summary.json')
+const { confusion } = await import(pathToFileURL(path.join(root, 'research/confusion.ts')).href)
+export const confusionByExperiment = [
+  ['1 (circular)', 'research/results/benchmark.json'],
+  ['2 (circular and elliptical)', 'research/results/benchmark_v2.json'],
+  ['3 (real orbits)', 'research/results/benchmark_v3.json'],
+].map(([name, file]) => ({ name, rows: confusion(load(file).runs) }))
 const econ = await import(pathToFileURL(path.join(root, 'src/utils/economics.ts')).href)
 
 const big = v1.summary.find((s) => s.n === 2000)
@@ -171,6 +177,15 @@ export function tableCostsSgp4() {
   return `<table><thead><tr><th>Objects</th><th>Brute force + SGP4, USD/year</th><th>Grid + SGP4, USD/year</th><th>Saved</th></tr></thead><tbody>${rows}</tbody></table>`
 }
 
+export function tableConfusion() {
+  const rows = confusionByExperiment
+    .flatMap((x) =>
+      x.rows.map((c) => `<tr><td>${x.name}</td><td>${c.method === 'apogee' && !x.name.startsWith('1') ? 'B+ filter with margin' : NAME[c.method]}</td><td>${f(c.scenarios)}</td><td>${f(c.tp)}</td><td>${f(c.fn)}</td><td>${f(c.fp)}</td><td>${f(c.tn)}</td></tr>`),
+    )
+    .join('')
+  return `<table class="tight"><thead><tr><th>Experiment</th><th>Method</th><th>Scenarios</th><th>True positives</th><th>False negatives</th><th>False positives</th><th>True negatives</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+
 export function tableV1() {
   const rows = v1.summary
     .map((s) => {
@@ -217,7 +232,7 @@ export function figArchitecture() {
   g += arrow(198, 74, 266, 74) + arrow(268, 98, 200, 98)
   g += `<polyline points="108,34 108,27 615,27 615,33" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#arr)"/>`
   g += box(268, 176, 190, 68, 'Engine: src/utils (TypeScript)', ['orbits, screening A–E, deorbit,', 'removal, economics'], '#a4161a', '#fff5f2')
-  g += box(18, 176, 180, 68, 'Automated tests (Vitest)', ['60 tests; methods must', 'agree with brute force'])
+  g += box(18, 176, 180, 68, 'Automated tests (Vitest)', ['62 tests; methods must', 'agree with brute force'])
   g += box(528, 176, 174, 68, 'research/ (Node)', ['benchmark scripts → JSON', '→ site, poster, paper'])
   g += arrow(363, 176, 363, 140) + arrow(198, 210, 266, 210) + arrow(458, 210, 526, 210)
   return svg(W, H, g)

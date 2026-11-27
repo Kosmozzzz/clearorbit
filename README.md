@@ -88,6 +88,12 @@ At 2,000 satellites: D **14.4×** faster than brute force, E 9.7×, C 6.1×, B+ 
 
 Collision warnings from **EU SST are free** for spacecraft operators. ClearOrbit (0 €, open source) is a research and teaching prototype, not a replacement; the comparison with commercial services is in the [research paper](docs/moldsef/full-paper.md). Propellant examples from the planners: 8.4 kg (39 %) saved on a disposal and 65 kg (45 %) on a four-target clean-up (separate missions, not added together).
 
+### Confusion matrices and cost to build
+
+Against brute force, every faster method has **0 false negatives and 0 false positives** in all three experiments; the full tables are in the [research paper](docs/moldsef/full-paper.md) (section 5.6; the numbers are filled in when the PDF is built). This compares methods with each other, not with real events.
+
+**Cost to build (reported by the team):** USD 25 for the AI assistant, GitHub and Vercel free, about 14 working hours (an estimate, not priced). The software libraries and the orbit data have no licence fee. This is not the full economic cost (paper, section 6.0).
+
 Reproduce: `npm run benchmark` and `npm run benchmark:v2`. **Both overwrite the files in `research/results/`**, so copy them first if you want to keep the originals.
 
 ## 3. Software & hardware
@@ -102,6 +108,34 @@ Reproduce: `npm run benchmark` and `npm run benchmark:v2`. **Both overwrite the 
 | Storage | Browser `localStorage`, re-validated on every load; no server, no database, no cookies |
 | Hosting | Vercel (static, SPA rewrite in `vercel.json`) |
 | Hardware | Any laptop or phone with a modern browser |
+
+## System architecture
+
+Everything runs in the visitor's browser or, for the research, on the author's side with Node. There is no server code or database.
+
+```mermaid
+flowchart LR
+  subgraph Browser["Visitor's browser (static files from Vercel)"]
+    UI["React interface<br/>EN / RO / RU"]
+    WW["Web Worker<br/>screener: methods A, B, C"]
+    LS[("localStorage<br/>settings, quiz, pledge")]
+    UI <--> WW
+    UI <--> LS
+  end
+  ENGINE["TypeScript engine<br/>src/utils"]
+  DATA[("CelesTrak snapshot<br/>research/data")]
+  BENCH["Benchmark scripts<br/>research/ (Node)"]
+  JSON[("Result files<br/>research/results")]
+  DOCS["Poster and MoldSEF PDFs"]
+  ENGINE --> UI
+  ENGINE --> WW
+  ENGINE --> BENCH
+  DATA --> BENCH
+  BENCH --> JSON
+  JSON --> UI
+  JSON --> DOCS
+  TESTS["Vitest tests"] --> ENGINE
+```
 
 ## 4. Project structure
 
@@ -123,7 +157,7 @@ docs/moldsef/        abstract, visual annex, research paper, research plan, logb
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test               # 60 tests
+npm test               # 62 tests
 npm run lint
 npm run build
 npm run benchmark      # experiment 1; rewrites research/results/benchmark.json

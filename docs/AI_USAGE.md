@@ -28,6 +28,8 @@ The wording is the team's own (Romanian where the prompt was in Romanian). Messa
 9. *(27 Nov 2026)* "da, fă și validarea cu date reale" (do the validation with real data too)
 10. *(27 Nov 2026)* Short progress questions while the work ran ("ce mai ai de facut si ce am eu/coso de facut", "tu dai bataie mai departe", "cat dureaza?", "ok")
 11. *(27 Nov 2026)* Step-by-step help to run the three benchmarks on a MacBook (terminal output pasted for checking). Only the result files written by the scripts are used
+12. *(27 Nov 2026)* The track guide was pasted again with "ce mai ai de facut acum?"; after the assistant listed what was missing, "da": confusion matrices, an architecture diagram in the README and a cost-to-build table
+13. *(27 Nov 2026)* The cost figures: "1.free plan 2.25$ 3.14hr" (Vercel plan, AI cost, working hours)
 
 Every later prompt is added here on the day it is used, in the team's own words.
 
