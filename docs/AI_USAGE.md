@@ -53,6 +53,10 @@ Every later prompt is added here on the day it is used, in the team's own words.
 
 Note: the original benchmarks (20 and 27 November) ran on a desktop PC with an Intel i7-9700K. On 27 November all three were repeated on a MacBook Air (Apple M2), which is not the author's own defence laptop (`research/results-macbook-m2/`).
 
+## 28 November 2026: gaps against the track guide
+
+At the request of a classmate helping the author, Claude Code (model claude-sonnet-5-5) checked the project against the track guide, wrote down the informal peer check as the team reported it, prepared a usability and classroom test kit (not run), drew a site map and layout diagram from the finished app, added logbook entry #11 and rebuilt the PDFs. No benchmark was run again. The author has not yet checked these changes.
+
 ## Human responsibilities (to be completed by the team)
 
 - [x] Read the site as it was on 20 Nov in English (team) and Russian (a native speaker) — approved
@@ -65,6 +69,7 @@ Note: the original benchmarks (20 and 27 November) ran on a desktop PC with an I
 - [ ] Be able to explain every algorithm in `screen.ts`, `orbit.ts` and `deorbit.ts` in the Q&A without notes
 - [ ] Read every document in `docs/moldsef/` and `docs/PITCH.md`; change what is not true or what you cannot defend
 - [ ] In the logbook, fill in "Author's own part" and the authorship box
+- [ ] Run the usability and classroom test in `docs/USABILITY_TEST.md` and log the real results on that day
 - [ ] Make your own commits for your own changes from now on
 
 ## Privacy

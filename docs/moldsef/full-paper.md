@@ -284,6 +284,8 @@ Each of the four tools matches one of the solutions in the UN feature [1]: a **d
 6. **Extrapolation** of costs to large catalogues (section 6.1).
 7. **Process:** the second and third plans were not committed to Git before their runs, and all three plans were drafted with AI assistance.
 
+**Informal peer check.** As reported by the team on 28 November 2026, the site was opened, tried and analysed by four other students of Liceul Teoretic „Orizont”, filiala Durlești, who are authors of the other projects in the group. The date, tasks, notes and measurements were not recorded, so no results are claimed. This is not a formal usability test. No formal usability test or field test has been done; a protocol with blank record sheets is prepared in docs/USABILITY_TEST.md.
+
 ## 9. Responsible AI and privacy
 
 An AI coding assistant (Claude Code by Anthropic, models Claude Opus 5.5 and Claude Sonnet 5.5) was used to write code and tests, to run the benchmarks, to draft all three pre-registrations, the website text and these documents, and to check public pricing pages. Prompts and checks are logged in `docs/AI_USAGE.md`, including the checks the author still has to carry out. Benchmark numbers come only from running the scripts. No AI-generated images are used. The app has no accounts, analytics or cookies; settings and quiz scores stay in the visitor's browser.

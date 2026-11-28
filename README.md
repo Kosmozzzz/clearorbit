@@ -96,6 +96,14 @@ Against brute force, every faster method has **0 false negatives and 0 false pos
 
 Reproduce: `npm run benchmark`, `npm run benchmark:v2` and `npm run benchmark:v3`. **They overwrite the files in `research/results/`**, so copy them first if you want to keep the originals.
 
+### Testing with people
+
+**Informal peer check (not a formal test).** As reported by the team on 28 November 2026, the site was opened, tried and analysed by four other students of Liceul Teoretic „Orizont”, filiala Durlești, who are authors of the other projects in the group. The date, tasks, notes and measurements were not recorded, so no results are claimed.
+
+A formal usability and classroom test **has not been run yet**. The [test kit](docs/USABILITY_TEST.md) has the tasks, the questionnaire and blank record sheets.
+
+A [site map and layout diagram](docs/design/layout.svg) was drawn on 28 November 2026 from the finished app.
+
 ## 3. Software & hardware
 
 | | |
